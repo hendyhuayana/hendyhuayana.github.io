@@ -265,7 +265,7 @@
       }
     } catch (e) { return null; }
   }
-  var TITLES = { biota: 'Life', soil: 'Soil', air: 'Air', water: 'Water' };
+  var TITLES = { biota: 'Biota', soil: 'Soil', air: 'Air', water: 'Water' };
   var ICONS = {
     biota: '<path d="M12 21c-5 0-8-3.5-8-8 6 0 8 3 8 8zM12 21c0-6 3-10 9-10 0 6-4 10-9 10z"/>',
     soil: '<path d="M3 9h18M3 14h18M3 19h18"/><circle cx="8" cy="5" r="1.5"/><circle cx="15" cy="5" r="1.5"/>',
