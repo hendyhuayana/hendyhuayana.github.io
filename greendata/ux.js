@@ -576,7 +576,7 @@
     var chev = '<svg class="tm-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
     var MENU = [
       { label: 'My topics', go: '#expertise', items: [['#xp-climate', 'Climate Risk'], ['#xp-geo', 'Geospatial Analysis'], ['#xp-rs', 'Remote Sensing'], ['#xp-ews', 'Early Warning'], ['#xp-air', 'Air Quality'], ['#xp-fire', 'Wildfire']] },
-      { label: 'Observatory', go: '#satellite', items: [['#satellite', 'Satellite map'], ['#nino', 'Ocean & climate'], ['#rivers', 'Rivers'], ['#projections', 'Climate projections'], ['environment/#air', 'Air & weather']] },
+      { label: 'Satellite observatory', go: '#satellite', items: [['#satellite', 'Satellite map'], ['#nino', 'Ocean & climate'], ['#rivers', 'Rivers'], ['#projections', 'Climate projections'], ['environment/#air', 'Air & weather']] },
       { label: 'Scientific research', go: 'research/', items: [['research/', 'Scientific research'], ['research/quiulacocha/', 'Quiulacocha case study']] },
       { label: 'Environmental data', go: 'environment/', items: [] },
       { label: 'About', href: '#about' }
@@ -734,7 +734,7 @@
     var home = isHome ? '' : BASE + 'index.html';
     function href(h) { return h.charAt(0) === '#' ? (isHome ? h : withLang(home + h)) : withLang(BASE + h); }
     var G = [
-      ['#satellite', 'Live observatory', 'Satellite maps of the ocean, rain, vegetation and fires, with El Niño, rivers and climate to 2050.'],
+      ['#satellite', 'Live satellite observatory', 'Satellite maps of the ocean, rain, vegetation and fires, with El Niño, rivers and climate to 2050.'],
       ['#expertise', 'My topics', 'The environmental topics I am passionate about, each with a live example.'],
       ['research/', 'Scientific research', 'My studies, explained in plain language. Papers and apps will be shared soon.'],
       ['environment/', 'Environmental data', 'Biodiversity, soil, air and water for any place in the world, from open data.'],
