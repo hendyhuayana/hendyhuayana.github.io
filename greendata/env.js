@@ -391,8 +391,8 @@
     sel.addEventListener('change', function () { var p = PLACES.find(function (x) { return x.id === sel.value; }); if (p) setPoint(p.lat, p.lon, p, null, 9); });
 
     map = L.map('env-map', { zoomControl: true, scrollWheelZoom: false, attributionControl: true, zoomSnap: 0.25, minZoom: 2, worldCopyJump: true }).setView([-10, -60], 3);
-    var baseLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13, attribution: 'Esri, HERE, Garmin, © OpenStreetMap' }).addTo(map);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13 }).addTo(map);
+    var baseLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13, attribution: 'Esri, Maxar, Earthstar Geographics' }).addTo(map);
+    var labelsLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13 }).addTo(map);
     // department boundaries (INEI via github.com/juaneladio/peru-geojson, MPL-2.0)
     getJSON('../data/peru_departments.geojson', 1).then(function (g) {
       var deps = L.geoJSON(g, {
@@ -411,7 +411,7 @@
         .bindTooltip(t(p.name), { className: 'gd-tip', direction: 'top', offset: [0, -6] })
         .on('click', function (e) { L.DomEvent.stopPropagation(e); setPoint(p.lat, p.lon, p); }).addTo(map);
     });
-    if (window.gdMapTools) window.gdMapTools(map, { home: [[-60, -170], [75, 175]], base: baseLayer, onLocate: function (ll) { setPoint(+ll[0].toFixed(4), +ll[1].toFixed(4), null, { name: t('Your location'), sub: '' }); } });
+    if (window.gdMapTools) window.gdMapTools(map, { home: [[-60, -170], [75, 175]], base: baseLayer, labels: labelsLayer, baseKey: 'sat', onLocate: function (ll) { setPoint(+ll[0].toFixed(4), +ll[1].toFixed(4), null, { name: t('Your location'), sub: '' }); } });
     // ocean layers from NASA GIBS on top of the map (the same WMTS services can be added to ArcGIS)
     var WMTS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi?SERVICE=WMTS&REQUEST=GetCapabilities';
     var OCEAN = [
