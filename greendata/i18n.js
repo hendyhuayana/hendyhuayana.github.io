@@ -15,7 +15,7 @@
     try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
     if (q && LANGS[q]) { try { localStorage.setItem('gd-lang', q); } catch (e) {} return q; }
     try { var s = localStorage.getItem('gd-lang'); if (s && LANGS[s]) return s; } catch (e) {}
-    return 'en';
+    return 'es'; // Spanish by default
   }
   var lang = pick();
   window.GD_LANG = lang;
@@ -86,7 +86,7 @@
     if (code === lang) return;
     try { localStorage.setItem('gd-lang', code); } catch (e) {}
     var u = new URL(location.href);
-    if (code === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', code);
+    if (code === 'es') u.searchParams.delete('lang'); else u.searchParams.set('lang', code);
     document.documentElement.classList.add('lang-leaving');
     setTimeout(function () { location.href = u.toString(); }, 160);
   }
