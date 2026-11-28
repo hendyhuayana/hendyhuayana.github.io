@@ -696,7 +696,8 @@
     riverMarkers.clearLayers();
     RIVERS.forEach(function (R, i) {
       var r = rivers && rivers[i];
-      var m = L.circleMarker([R.lat, R.lon], { radius: i === riverIdx ? 9 : 7, weight: 2, color: '#ffffff', fillColor: '#3987e5', fillOpacity: 1 })
+      var on = i === riverIdx;
+      var m = L.circleMarker([R.lat, R.lon], { className: 'river-mk', radius: on ? 6.5 : 5, weight: on ? 3 : 2.2, color: on ? '#ffffff' : '#8fdcff', fillColor: '#0a2a3a', fillOpacity: .9 })
         .bindTooltip(t('{0} River', t(R.name)) + (r ? ': ' + qfmt(r.q[r.now]) + ' m³/s' : ''), { className: 'gd-tip', direction: 'top', offset: [0, -8] })
         .on('click', function () { selectRiver(i, true); });
       riverMarkers.addLayer(m);
@@ -1033,7 +1034,19 @@
   // ---------------------------------------------------------------- live ticker + count-up (only real, loaded values)
 
   // ---------------------------------------------------------------- El Niño emergencies (GDACS + ReliefWeb, saved by GitHub Actions)
-  var EM_ICON = { flood: '💧', 'Flood': '💧', 'Flash Flood': '💧', drought: '☀', 'Drought': '☀', 'Land Slide': '⛰', 'Mud Slide': '⛰', cyclone: '🌀', 'Tropical Cyclone': '🌀', 'Severe Local Storm': '⛈' };
+  // hazard glyphs (SVG, no emoji): drop = flood, sun = drought, slope = landslide, swirl = cyclone, bolt = storm
+  var EM_SVG = {
+    flood: '<path d="M4.5 11L12 4.5 19.5 11M7 9.5V14h10V9.5" fill="none"/><path d="M2.5 17.5c1.6 0 1.6-1.3 3.2-1.3s1.6 1.3 3.2 1.3 1.6-1.3 3.1-1.3 1.6 1.3 3.2 1.3 1.6-1.3 3.2-1.3 1.6 1.3 3.1 1.3M2.5 21c1.6 0 1.6-1.3 3.2-1.3s1.6 1.3 3.2 1.3 1.6-1.3 3.1-1.3 1.6 1.3 3.2 1.3 1.6-1.3 3.2-1.3 1.6 1.3 3.1 1.3" fill="none"/>',
+    drought: '<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+    slide: '<path d="M3 19h18L14 7l-3 5-2-2z"/>',
+    cyclone: '<path d="M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M19 7c-2-2.5-6-3.5-9-2M5 17c2 2.5 6 3.5 9 2"/>',
+    storm: '<path d="M13 3L6 13h5l-1 8 7-10h-5z"/>'
+  };
+  var EM_KIND = { flood: 'flood', 'Flood': 'flood', 'Flash Flood': 'flood', drought: 'drought', 'Drought': 'drought', 'Land Slide': 'slide', 'Mud Slide': 'slide', cyclone: 'cyclone', 'Tropical Cyclone': 'cyclone', 'Severe Local Storm': 'storm' };
+  var EM_TINT = { flood: '#2d7ff9', drought: '#e0861b', slide: '#a8693a', cyclone: '#7b61ff', storm: '#5b6cff' };
+  function emGlyph(type) { var k = EM_KIND[type] || 'storm'; return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="' + (k === 'storm' || k === 'slide' ? '#fff' : 'none') + '" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + EM_SVG[k] + '</svg>'; }
+  function emTint(type) { return EM_TINT[EM_KIND[type] || 'storm']; }
+  var EM_ICON = {};
   var EM_COLOR = { red: '#ff3b3b', orange: '#ff9f1a', green: '#4fd36b', alert: '#ff9f1a', ongoing: '#ff3b3b' };
   var EM_TYPE = { flood: 'Flood', drought: 'Drought', cyclone: 'Tropical cyclone', 'Flash Flood': 'Flood', 'Land Slide': 'Landslide', 'Mud Slide': 'Landslide', 'Severe Local Storm': 'Severe storm' };
   function emCountry(c) { return (c || '').split(',').map(function (x) { return t(x.trim()); }).join(', '); }
@@ -1046,7 +1059,8 @@
       ev.forEach(function (e) {
         if (e.lat == null || e.lon == null) return;
         var col = EM_COLOR[(e.level || '').toLowerCase()] || '#ff9f1a';
-        var icon = L.divIcon({ className: 'em-mk', html: '<span style="--c:' + col + '">' + (EM_ICON[e.type] || '!') + '</span>', iconSize: [30, 30], iconAnchor: [15, 15] });
+        var lv = (e.level || '').toLowerCase();
+        var icon = L.divIcon({ className: 'em-mk lv-' + lv, html: '<span style="--t:' + emTint(e.type) + ';--c:' + col + '">' + emGlyph(e.type) + '</span>', iconSize: [26, 26], iconAnchor: [13, 13] });
         L.marker([e.lat, e.lon], { icon: icon, keyboard: false }).bindPopup(
           '<b>' + esc(t(EM_TYPE[e.type] || e.type)) + '</b><br>' + esc(emCountry(e.country)) +
           (e.from ? '<br>' + esc(t('Since {0}', dLong(e.from))) : '') +
@@ -1061,7 +1075,7 @@
       $('em-updated').textContent = t('Updated: {0}', dLong(d.updated.slice(0, 10)));
       $('em-list').innerHTML = ev.length ? ev.slice(0, 12).map(function (e) {
         var col = EM_COLOR[(e.level || '').toLowerCase()] || '#ff9f1a';
-        return '<li><span class="em-ico" style="--c:' + col + '">' + (EM_ICON[e.type] || '!') + '</span><span class="em-t"><b>' + esc(t(EM_TYPE[e.type] || e.type)) + ' · ' + esc(emCountry(e.country)) + '</b><small>' + (e.from ? esc(t('Since {0}', dLong(e.from))) : '') + ' · ' + esc(e.source) + '</small></span>' +
+        return '<li><span class="em-ico" style="--t:' + emTint(e.type) + ';--c:' + col + '">' + emGlyph(e.type) + '</span><span class="em-t"><b>' + esc(t(EM_TYPE[e.type] || e.type)) + ' · ' + esc(emCountry(e.country)) + '</b><small>' + (e.from ? esc(t('Since {0}', dLong(e.from))) : '') + ' · ' + esc(e.source) + '</small></span>' +
           (e.url ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener" aria-label="' + esc(t('report')) + '">↗</a>' : '') + '</li>';
       }).join('') : '<li class="em-none">' + esc(t('No active El Niño-related emergencies are listed right now.')) + '</li>';
     }).catch(function () {});

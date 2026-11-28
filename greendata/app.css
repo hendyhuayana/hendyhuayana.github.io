@@ -1657,3 +1657,17 @@ html[lang="es"] .open-to { display: none; }
 .open-to { flex-wrap: wrap; }
 .cv-link { display: inline-flex; margin-left: 4px; padding: 3px 12px; border-radius: 999px; background: var(--lime); color: #0f2d1f !important; font-weight: 700; font-size: .88rem; text-decoration: none; white-space: nowrap; }
 .cv-link:hover { filter: brightness(1.05); text-decoration: underline; }
+
+/* ===== Hazard markers: solid badge with a white SVG glyph; the alert level is the outer ring ===== */
+.em-mk span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--t); border: 2px solid #fff;
+  font-size: 0; box-shadow: 0 0 0 2.5px var(--c), 0 3px 10px rgba(0,0,0,.45); animation: none; }
+.em-mk span svg { width: 14px; height: 14px; }
+.em-mk.lv-orange span, .em-mk.lv-red span { animation: em-ring 2s infinite; }
+@keyframes em-ring { 0% { box-shadow: 0 0 0 2.5px var(--c), 0 0 0 2.5px color-mix(in srgb, var(--c) 60%, transparent), 0 3px 10px rgba(0,0,0,.45); }
+  70% { box-shadow: 0 0 0 2.5px var(--c), 0 0 0 12px transparent, 0 3px 10px rgba(0,0,0,.45); } 100% { box-shadow: 0 0 0 2.5px var(--c), 0 0 0 0 transparent, 0 3px 10px rgba(0,0,0,.45); } }
+.em-ico { width: 30px; height: 30px; background: var(--t); border: 2px solid #fff; box-shadow: 0 0 0 2px var(--c); font-size: 0; }
+.em-ico svg { width: 15px; height: 15px; }
+.river-mk { filter: drop-shadow(0 1px 3px rgba(0,0,0,.5)); }
+@media (prefers-reduced-motion: reduce) { .em-mk span { animation: none !important; } }
+.dm-type { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--t); } .dm-type svg { width: 12px; height: 12px; }
+.em-mk span svg { width: 16px; height: 16px; } .em-ico svg { width: 17px; height: 17px; } .dm-type svg { width: 14px; height: 14px; }
