@@ -1,5 +1,5 @@
 /* Hendy in Green Data · extra map tools shared by every map
- * gdMapTools(map, { home: [[s,w],[n,e]], base: tileLayer, position: 'topleft' })
+ * gdMapTools(map, { home: [[s,w],[n,e]], base: tileLayer, labels: tileLayer, baseKey: 'sat', position: 'topleft' })
  * - Full screen · My location · Back to the start view · Measure a distance · Base map (dark / satellite / light)
  * - Scale bar and live coordinates under the pointer
  */
@@ -8,10 +8,10 @@
   var t = window.t || function (s) { return s; };
   var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
   var BASES = {
-    dark: { label: 'Dark map', url: ESRI + 'Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', attr: 'Esri, HERE, Garmin, © OpenStreetMap' },
-    sat: { label: 'Satellite image', url: ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', attr: 'Esri, Maxar, Earthstar Geographics' },
-    light: { label: 'Light map', url: ESRI + 'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', attr: 'Esri, HERE, Garmin, © OpenStreetMap' },
-    relief: { label: 'Relief', url: ESRI + 'World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}', attr: 'Esri' }
+    sat: { label: 'Satellite image', url: ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', labels: ESRI + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', attr: 'Esri, Maxar, Earthstar Geographics' },
+    dark: { label: 'Dark map', url: ESRI + 'Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', labels: ESRI + 'Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', attr: 'Esri, HERE, Garmin, © OpenStreetMap' },
+    light: { label: 'Light map', url: ESRI + 'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', labels: ESRI + 'Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', attr: 'Esri, HERE, Garmin, © OpenStreetMap' },
+    relief: { label: 'Relief', url: ESRI + 'World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}', labels: ESRI + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', attr: 'Esri' }
   };
   var I = {
     full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
@@ -25,6 +25,7 @@
   function km(m) { return m >= 1000 ? (m / 1000).toLocaleString(window.GD_LOCALE || 'en-US', { maximumFractionDigits: m >= 100000 ? 0 : 1 }) + ' km' : Math.round(m) + ' m'; }
 
   window.gdMapTools = function (map, o) {
+    window.GD_BASES = BASES;
     o = o || {};
     var box = map.getContainer();
     L.control.scale({ position: 'bottomright', imperial: false, maxWidth: 110 }).addTo(map);
@@ -91,14 +92,14 @@
         });
         // base map switcher
         if (o.base) {
-          var cur = 'dark', menu = null;
+          var cur = o.baseKey || 'sat', menu = null;
           var bb = btn(I.layers, 'Base map', function () {
             if (menu) { menu.remove(); menu = null; return; }
             menu = L.DomUtil.create('div', 'gd-basemenu', bar);
             menu.innerHTML = Object.keys(BASES).map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === cur) + '">' + t(BASES[k].label) + '</button>'; }).join('');
             menu.addEventListener('click', function (e) {
               var k = e.target.getAttribute('data-k'); if (!k) return;
-              cur = k; o.base.setUrl(BASES[k].url);
+              cur = k; o.base.setUrl(BASES[k].url); if (o.labels) o.labels.setUrl(BASES[k].labels);
               if (map.attributionControl) { Object.keys(BASES).forEach(function (x) { map.attributionControl.removeAttribution(BASES[x].attr); }); map.attributionControl.addAttribution(BASES[k].attr); }
               box.classList.toggle('gd-base-light', k === 'light' || k === 'relief');
               menu.remove(); menu = null;
