@@ -272,13 +272,28 @@
     air: '<path d="M4 9h11a3 3 0 1 0-3-3M4 15h15a3 3 0 1 1-3 3"/>',
     water: '<path d="M12 3s7 7.5 7 12a7 7 0 1 1-14 0c0-4.5 7-12 7-12z"/>'
   };
-  function headline(tab, s) {
-    if (!s) return '<p class="pc-none">' + esc(t('No data here')) + '</p>';
-    if (tab === 'biota') return '<p class="pc-big">' + fmt(s.n) + '<small>' + esc(t('species recorded')) + '</small></p>' +
-      '<div class="pc-photos">' + s.photos.map(function (x) { var ph = x.taxon.default_photo; return ph ? '<img src="' + esc(ph.square_url || ph.url) + '" alt="' + esc(x.taxon.preferred_common_name || x.taxon.name) + '" title="' + esc(x.taxon.preferred_common_name || x.taxon.name) + '" loading="lazy">' : ''; }).join('') + '</div>';
-    if (tab === 'soil') return '<p class="pc-big">pH ' + fmt(s.ph, 1) + '<small>' + esc(t(phClass(s.ph))) + ' · ' + esc(t(s.tex)) + '</small></p>';
-    if (tab === 'air') return '<p class="pc-big">' + fmt(s.pm) + '<small>µg/m³ PM2.5 · ' + esc(t(s.pm <= 15 ? 'clean air' : s.pm <= 50 ? 'moderate' : 'poor air')) + '</small></p>';
-    if (tab === 'water') return '<p class="pc-big">' + (s.q != null && s.q >= 1 ? fmt(s.q) + '<small>m³/s · ' + esc(t('nearest river')) + '</small>' : fmt(s.rain, 1) + '<small>mm · ' + esc(t('rain this week')) + '</small>') + '</p>';
+  // one row of the fact sheet: indicator · result · reference · status (no made-up thresholds)
+  var IND = { biota: 'Species recorded within 15 km', soil: 'Topsoil pH (0–5 cm)', air: 'PM2.5 now', water: 'Nearest river flow today' };
+  function cells(tab, s) {
+    var none = { val: '–', ref: '–', st: t('No data here'), cls: 'na' };
+    if (!s) return none;
+    if (tab === 'biota') return { val: fmt(s.n), ref: t('Citizen-science records'), st: t('Record, not a full inventory'), cls: 'info',
+      extra: '<span class="f-photos">' + s.photos.map(function (x) { var ph = x.taxon.default_photo; return ph ? '<img src="' + esc(ph.square_url || ph.url) + '" alt="' + esc(x.taxon.preferred_common_name || x.taxon.name) + '" title="' + esc(x.taxon.preferred_common_name || x.taxon.name) + '" loading="lazy">' : ''; }).join('') + '</span>' };
+    if (tab === 'soil') { var c = phClass(s.ph); return { val: fmt(s.ph, 1), ref: t('Neutral range: 6.5–7.5'), st: t(c), cls: c === 'neutral' ? 'ok' : 'warn' }; }
+    if (tab === 'air') { var ok = s.pm <= 15; return { val: fmt(s.pm) + ' <small>µg/m³</small>', ref: t('WHO guideline: 15 µg/m³'), st: t(ok ? 'Within the guideline' : 'Above the guideline'), cls: ok ? 'ok' : 'bad' }; }
+    if (tab === 'water') {
+      if (s.q != null && s.q >= 1) return { val: fmt(s.q) + ' <small>m³/s</small>', ref: 'GloFAS', st: t('Model estimate'), cls: 'info' };
+      return { val: fmt(s.rain, 1) + ' <small>mm</small>', ref: t('Rain expected in the next 7 days'), st: t('Forecast'), cls: 'info', ind: 'Rain in the next 7 days' };
+    }
+    return none;
+  }
+  function paintRow(tab, s, failed) {
+    var r = $('cb-' + tab); if (!r) return;
+    var c = failed ? { val: '–', ref: '–', st: t('No data here'), cls: 'na' } : cells(tab, s);
+    if (c.ind) r.querySelector('.f-ind').textContent = t(c.ind);
+    r.querySelector('.f-val').innerHTML = c.val + (c.extra || '');
+    r.querySelector('.f-ref').textContent = c.ref;
+    var st = String(c.st); r.querySelector('.f-st').innerHTML = '<i class="st-' + c.cls + '"></i>' + esc(st.charAt(0).toUpperCase() + st.slice(1));
   }
   var seq = 0, pinned = null;
   var TABS = ['biota', 'soil', 'air', 'water'];
@@ -300,22 +315,24 @@
       '<button type="button" class="pc-pin" id="pc-pin">' + esc(pinned ? t('Compare with {0}', pinned.name) : t('Compare with another place')) + '</button>';
     datas = {};
     TABS.forEach(function (tab) {
-      var b = $('cb-' + tab);
-      b.querySelector('.comp-val').innerHTML = '<div class="skeleton"></div>';
+      var r = $('cb-' + tab);
+      r.querySelector('.f-ind').textContent = t(IND[tab]);
+      r.querySelector('.f-val').innerHTML = '<span class="skeleton"></span>'; r.querySelector('.f-ref').textContent = ''; r.querySelector('.f-st').textContent = '';
     });
+    var fm = $('f-meta'); if (fm) fm.textContent = fmt(state.lat, 3) + '°, ' + fmt(state.lon, 3) + '° · ' + t('Queried on {0}', new Intl.DateTimeFormat(LOC, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date()));
     paintDetail();
     var sums = {};
     TABS.forEach(function (tab) {
       load(tab).then(function (d) {
         if (my !== seq) return;
         datas[tab] = d; sums[tab] = summary(tab, d);
-        $('cb-' + tab).querySelector('.comp-val').innerHTML = headline(tab, sums[tab]);
+        paintRow(tab, sums[tab]);
         if (tab === state.tab) paintDetail();
         renderCompare(sums, name);
       }).catch(function () {
         if (my !== seq) return;
         datas[tab] = null;
-        $('cb-' + tab).querySelector('.comp-val').innerHTML = '<p class="pc-none">' + esc(t('No data here')) + '</p>';
+        paintRow(tab, null, true);
         if (tab === state.tab) paintDetail();
       });
     });
@@ -328,14 +345,15 @@
     lastSums = sums;
   }
   function buildBoxes() {
-    $('comp-grid').innerHTML = TABS.map(function (tab) {
-      return '<button type="button" role="tab" class="comp-box c-' + tab + '" id="cb-' + tab + '" data-tab="' + tab + '" aria-controls="comp-detail" aria-selected="false">' +
-        '<span class="comp-top"><span class="comp-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[tab] + '</svg></span>' +
-        '<span class="comp-name">' + esc(t(TITLES[tab])) + '</span></span>' +
-        '<span class="comp-what">' + esc(t(WHAT[tab])) + '</span>' +
-        '<span class="comp-val"></span>' +
-        '<span class="comp-foot"><span>' + esc(SRC[tab]) + '</span><span class="comp-go">' + esc(t('See details')) + ' →</span></span></button>';
-    }).join('');
+    $('comp-grid').innerHTML =
+      '<div class="f-top"><b>' + esc(t('Environmental fact sheet')) + '</b><span id="f-meta"></span></div>' +
+      '<div class="f-row f-hd" aria-hidden="true"><span>' + esc(t('Component')) + '</span><span>' + esc(t('Indicator')) + '</span><span>' + esc(t('Result')) + '</span><span>' + esc(t('Reference')) + '</span><span>' + esc(t('Status')) + '</span><span></span></div>' +
+      TABS.map(function (tab) {
+        return '<button type="button" role="tab" class="f-row f-' + tab + '" id="cb-' + tab + '" data-tab="' + tab + '" aria-controls="comp-detail" aria-selected="false">' +
+          '<span class="f-comp">' + esc(t(TITLES[tab])) + '</span><span class="f-ind"></span><span class="f-val"></span><span class="f-ref"></span><span class="f-st"></span>' +
+          '<span class="f-go" aria-hidden="true">→</span></button>';
+      }).join('') +
+      '<p class="f-foot">' + esc(t('Sources')) + ': iNaturalist · GBIF · SoilGrids (ISRIC) · Copernicus CAMS · GloFAS. ' + esc(t('Models and citizen science, not official measurements.')) + '</p>';
     var tabs = TABS.map(function (x) { return $('cb-' + x); });
     function pick(b, focus) {
       state.tab = b.dataset.tab; paintDetail(); if (focus) b.focus();
@@ -348,8 +366,8 @@
         if (r.top > innerHeight - 120) dt.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       });
       b.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') { e.preventDefault(); pick(tabs[(i + 1) % tabs.length], true); }
-        else if (e.key === 'ArrowLeft') { e.preventDefault(); pick(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pick(tabs[(i + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); pick(tabs[(i - 1 + tabs.length) % tabs.length], true); }
       });
     });
   }
