@@ -1654,3 +1654,6 @@ section.env { min-height: 0 !important; padding-bottom: 22px; }
 .open-dot { flex: none; width: 9px; height: 9px; margin-top: .5em; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(182,227,79,.2); }
 /* the "open to international roles" note is shown to visitors from abroad (not in Spanish) */
 html[lang="es"] .open-to { display: none; }
+.open-to { flex-wrap: wrap; }
+.cv-link { display: inline-flex; margin-left: 4px; padding: 3px 12px; border-radius: 999px; background: var(--lime); color: #0f2d1f !important; font-weight: 700; font-size: .88rem; text-decoration: none; white-space: nowrap; }
+.cv-link:hover { filter: brightness(1.05); text-decoration: underline; }
