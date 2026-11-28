@@ -222,7 +222,7 @@
   // ---------------------------------------------------------------- satellite layers (NASA GIBS)
   var GIBS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/';
   var GROUPS = [
-    { name: 'Ocean', layers: ['sst_anom', 'sst', 'chl'] },
+    { name: 'Ocean', layers: ['sst_anom', 'sst', 'chl', 'chl_pace', 'chl_olci', 'sss', 'par'] },
     { name: 'Water', layers: ['rain', 'soil', 'snow'] },
     { name: 'Land', layers: ['true', 'ndvi', 'lst'] },
     { name: 'Air & fire', layers: ['aod', 'fire'] }
@@ -240,6 +240,22 @@
       legend: 'VIIRS_Chlorophyll_H.svg',
       info: '<b>Phytoplankton, the base of the anchovy food web.</b> Peru\'s upwelling system is one of the most productive on Earth. Clouds leave gaps.',
       meta: 'VIIRS NOAA-20 · NASA Ocean Biology · ~750 m · daily' },
+    chl_pace: { label: 'Chlorophyll · PACE (newest satellite)', id: 'OCI_PACE_Chlorophyll_a', z: 7, ext: 'png', lag: 1,
+      legend: 'MODIS_Chlorophyll_H.svg',
+      info: '<b>Phytoplankton seen by PACE, NASA\'s newest ocean-colour satellite.</b> Use it with the other chlorophyll layers to fill gaps left by clouds.',
+      meta: 'OCI PACE · NASA · daily' },
+    chl_olci: { label: 'Chlorophyll · Sentinel-3', id: 'S3A_OLCI_Chlorophyll_a', z: 7, ext: 'png', lag: 2,
+      legend: 'VIIRS_Chlorophyll_H.svg',
+      info: '<b>Phytoplankton seen by the European Sentinel-3A satellite.</b> During El Niño, warm water usually brings fewer nutrients and less phytoplankton off Peru.',
+      meta: 'OLCI Sentinel-3A · Copernicus / NASA GIBS · daily' },
+    sss: { label: 'Sea surface salinity', id: 'SMAP_L3_Sea_Surface_Salinity_CAP_8Day_RunningMean', z: 6, ext: 'png', lag: 4,
+      legend: 'SMAP_Sea_Surface_Salinity_H.svg',
+      info: '<b>How salty the sea surface is.</b> Heavy El Niño rains bring fresh river water to the coast and can lower salinity.',
+      meta: 'SMAP L3 CAP · NASA JPL · ~40 km · 8-day running mean' },
+    par: { label: 'Sunlight for photosynthesis (PAR)', id: 'VIIRS_NOAA20_Photosynthetically_Available_Radiation', z: 7, ext: 'png', lag: 1,
+      legend: 'VIIRS_Photosynthetically_Available_Radiation_H.svg',
+      info: '<b>The sunlight that reaches the sea surface and that phytoplankton can use.</b> It helps read the chlorophyll layers.',
+      meta: 'VIIRS NOAA-20 · NASA Ocean Biology · daily' },
     rain: { label: 'Rainfall (GPM IMERG)', id: 'IMERG_Precipitation_Rate', z: 6, ext: 'png', lag: 2,
       legend: 'GPM_Precipitation_Rate_H.svg',
       info: '<b>Rainfall estimated by the GPM satellite constellation.</b> Useful to track heavy rain on the northern coast and in the Andes.',
@@ -274,7 +290,7 @@
   // plain words for the two ends of each colour scale
   var SCALE_WORDS = {
     sst_anom: ['Colder than normal', 'Warmer than normal'], sst: ['Cold water', 'Warm water'], chl: ['Little plankton', 'A lot of plankton'],
-    rain: ['Light rain', 'Heavy rain'], soil: ['Dry soil', 'Wet soil'], snow: ['No snow', 'Full snow cover'],
+    rain: ['Light rain', 'Heavy rain'], chl_pace: ['Little plankton', 'A lot of plankton'], chl_olci: ['Little plankton', 'A lot of plankton'], sss: ['Fresher water', 'Saltier water'], par: ['Little sunlight', 'A lot of sunlight'], soil: ['Dry soil', 'Wet soil'], snow: ['No snow', 'Full snow cover'],
     ndvi: ['Little or no vegetation', 'Dense, healthy vegetation'], lst: ['Cool ground', 'Hot ground'], aod: ['Clean air', 'Thick smoke or dust']
   };
   var MAX_BACK = 60;
