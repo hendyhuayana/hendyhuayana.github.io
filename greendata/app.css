@@ -1902,3 +1902,25 @@ button.f-row[aria-selected="true"] { background: rgba(182,227,79,.09); box-shado
 .env-two .comp-overlay button.f-row { min-width: 0; padding: 8px 12px; }
 @media (max-width: 1100px) and (min-width: 861px) { .env-two .comp-overlay { top: 14px; bottom: auto; } }
 @media (max-width: 860px) { .env-two .comp-overlay { width: auto !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+
+/* component buttons: name and icon only (the numbers are in the detail) */
+.f-ico { display: none; }
+.env-two .comp-overlay { width: 148px !important; gap: 4px; padding: 6px !important; }
+.env-two .comp-overlay .f-val { display: none !important; }
+.env-two .comp-overlay button.f-row { flex-direction: row; align-items: center; padding: 10px 12px; border-radius: 10px; }
+.env-two .comp-overlay .f-comp { display: flex; align-items: center; gap: 10px; font-size: .78rem; letter-spacing: .08em; color: #e8f1ea; }
+.env-two .comp-overlay .f-ico { display: block; width: 18px; height: 18px; color: var(--lime); }
+.env-two .comp-overlay button.f-row[aria-selected="true"] .f-comp { color: var(--lime); }
+@media (max-width: 860px) { .env-two .comp-overlay button.f-row { justify-content: center; padding: 10px 6px; } .env-two .comp-overlay .f-comp { gap: 6px; font-size: .7rem; } }
+
+/* tidy header of the detail column: kicker, name, region, then the compare button */
+.env-two .env-side .pc-head { display: block; margin-bottom: 16px; }
+.env-two .env-side .pc-head .kicker { margin: 0 0 6px; }
+.env-two .env-side .pc-head b { font-size: clamp(1.25rem, 1.9vw, 1.7rem) !important; line-height: 1.12; }
+.env-two .env-side .pc-head span { display: block; margin-top: 4px; }
+.env-two .env-side .pc-pin { display: inline-flex; margin-top: 12px; padding: 7px 14px; font-size: .8rem; }
+@media (max-width: 860px) {
+  .env-two .comp-overlay { width: auto !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px; margin: 12px 16px 0; }
+  .env-two .comp-overlay button.f-row { flex-direction: column; justify-content: center; padding: 10px 4px; background: #0f3324; }
+  .env-two .comp-overlay .f-comp { flex-direction: column; gap: 4px; font-size: .68rem; letter-spacing: .04em; }
+}

@@ -350,7 +350,7 @@
       '<div class="f-row f-hd" aria-hidden="true"><span>' + esc(t('Component')) + '</span><span>' + esc(t('Indicator')) + '</span><span>' + esc(t('Result')) + '</span><span>' + esc(t('Reference')) + '</span><span>' + esc(t('Status')) + '</span><span></span></div>' +
       TABS.map(function (tab) {
         return '<button type="button" role="tab" class="f-row f-' + tab + '" id="cb-' + tab + '" data-tab="' + tab + '" aria-controls="comp-detail" aria-selected="false">' +
-          '<span class="f-comp">' + esc(t(TITLES[tab])) + '</span><span class="f-ind"></span><span class="f-val"></span><span class="f-ref"></span><span class="f-st"></span>' +
+          '<span class="f-comp"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[tab] + '</svg>' + esc(t(TITLES[tab])) + '</span><span class="f-ind"></span><span class="f-val"></span><span class="f-ref"></span><span class="f-st"></span>' +
           '<span class="f-go" aria-hidden="true">→</span></button>';
       }).join('') +
       '<p class="f-foot">' + esc(t('Sources')) + ': iNaturalist · GBIF · SoilGrids (ISRIC) · Copernicus CAMS · GloFAS. ' + esc(t('Models and citizen science, not official measurements.')) + '</p>';
