@@ -816,7 +816,7 @@
   // the full air & weather view lives on the environmental data page
   function openAir(i) {
     var c = CITIES[i], u = 'environment/?lat=' + c.lat + '&lon=' + c.lon + '&name=' + encodeURIComponent(c.name) + '&sub=' + encodeURIComponent(c.region);
-    if (window.GD_LANG && window.GD_LANG !== 'en') u += '&lang=' + window.GD_LANG;
+    if (window.GD_LANG && window.GD_LANG !== 'es') u += '&lang=' + window.GD_LANG;
     location.href = u + '#air';
   }
   function selectCity(i, scroll) {

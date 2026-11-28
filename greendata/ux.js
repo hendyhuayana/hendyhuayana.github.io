@@ -19,7 +19,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fold(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
   function withLang(url) {
-    if (LANG === 'en') return url;
+    if (LANG === 'es') return url;
     var h = url.split('#'), q = h[0].indexOf('?') > -1 ? '&' : '?';
     return h[0] + q + 'lang=' + LANG + (h[1] != null ? '#' + h[1] : '');
   }
@@ -62,7 +62,7 @@
   // ------------------------------------------------------------------ share this view
   function viewUrl() {
     var u = new URL(BASE + 'index.html', location.href), s = window.gdApp && window.gdApp.state();
-    if (LANG !== 'en') u.searchParams.set('lang', LANG);
+    if (LANG !== 'es') u.searchParams.set('lang', LANG);
     if (s) {
       u.searchParams.set('layer', s.layer);
       if (s.days) u.searchParams.set('days', s.days);
@@ -136,7 +136,7 @@
       if (k === LANG) return;
       add(t('Language'), 'lang', LN[k], k.toUpperCase(), function () {
         try { localStorage.setItem('gd-lang', k); } catch (e) {}
-        var u = new URL(location.href); if (k === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', k); location.href = u.toString();
+        var u = new URL(location.href); if (k === 'es') u.searchParams.delete('lang'); else u.searchParams.set('lang', k); location.href = u.toString();
       }, 'language idioma ' + k);
     });
     return out;
