@@ -1862,3 +1862,17 @@ button.f-row[aria-selected="true"] { background: rgba(182,227,79,.09); box-shado
 /* environmental data title: smaller, on one line across the full width */
 .env .page-h1 { font-size: clamp(1.5rem, 2.8vw, 2.75rem) !important; max-width: none !important; line-height: 1.1; }
 @media (min-width: 900px) { .env .page-h1 { white-space: nowrap; } }
+
+/* ===== The four component buttons float on the map; the right column shows the detail ===== */
+.env-two .comp-overlay { position: absolute !important; z-index: 640; top: 14px; right: 14px; width: min(380px, 42%); display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  padding: 10px !important; border-radius: 16px !important; background: rgba(10,33,22,.45) !important; border: 1px solid rgba(255,255,255,.18) !important;
+  backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.env-two .comp-overlay button.f-row { background: rgba(10,33,22,.72); }
+.env-two .comp-overlay button.f-row[aria-selected="true"] { background: rgba(26,64,40,.88); }
+.env-two .comp-overlay .f-foot { font-size: .66rem; color: #d3e0d7; padding: 2px 4px 0; }
+.env-two .env-side .comp-detail { margin-top: 0; border-radius: 12px; }
+@media (max-width: 860px) {
+  .env-two .env-map-col { height: auto; min-height: 0; }
+  .env-two .env-map-col .env-map { position: relative !important; inset: auto !important; height: 56vh !important; min-height: 320px !important; }
+  .env-two .comp-overlay { position: static !important; width: auto; margin: 12px 16px 0; background: none !important; border: 0 !important; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; padding: 0 !important; }
+}
