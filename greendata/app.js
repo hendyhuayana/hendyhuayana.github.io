@@ -1118,9 +1118,9 @@
   document.querySelectorAll('a[data-layer]').forEach(function (el) {
     el.addEventListener('click', function () { setLayer(el.getAttribute('data-layer')); });
   });
-  cityMarkers.addTo(map); riverMarkers.addTo(map);
-  paintCityMarkers(); paintRiverMarkers();
-  $('ov-cities').addEventListener('change', function (e) { e.target.checked ? cityMarkers.addTo(map) : map.removeLayer(cityMarkers); });
+  // air quality has its own map on the environmental data page
+  riverMarkers.addTo(map);
+  paintRiverMarkers();
   $('ov-rivers').addEventListener('change', function (e) { e.target.checked ? riverMarkers.addTo(map) : map.removeLayer(riverMarkers); });
   renderProof();
 
