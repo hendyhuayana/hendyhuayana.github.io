@@ -28,8 +28,8 @@
   --ring: #164030;
   --shadow: 0 10px 30px rgba(0, 0, 0, .18);
   --radius: 18px;
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --display: "Montserrat", "Inter", system-ui, sans-serif;
+  --font: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
   --hud: rgba(12, 38, 26, .84);
   --hud-line: rgba(255, 255, 255, .12);
   --hud-ink: #ffffff;
@@ -1528,3 +1528,12 @@ section.env { min-height: 0 !important; padding-bottom: 22px; }
 @media (min-width: 981px) {
   .hero { height: calc(100vh - 116px); height: calc(100svh - 116px); min-height: 460px; max-height: none; }
 }
+
+/* ===== Typography: editorial-scientific (Fraunces titles in normal case + Source Sans 3 text) ===== */
+h1, h2, h3, .page-h1, .block-h, .xp h3, .foot-name b, .env-place b, .env-h3, .gw-box h2, .env-step, .env-tabs button b,
+.pc-head b, .em-head h3, .comp-name, .comp-dh, .nm b {
+  font-family: var(--display) !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: -.015em !important; }
+.pc-big, .kpi .v, .env-kpi .v, .tile .v, .k-num { font-family: var(--display) !important; font-weight: 600 !important; letter-spacing: -.01em !important; }
+.comp-name { font-size: 1.3rem !important; }
+.wm { font-family: var(--display) !important; font-weight: 700 !important; }
+.env .page-h1 { font-size: clamp(2rem, 4.5vw, 4.1rem) !important; line-height: 1.05; }
