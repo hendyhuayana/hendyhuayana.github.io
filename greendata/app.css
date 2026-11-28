@@ -1859,3 +1859,6 @@ button.f-row[aria-selected="true"] { background: rgba(182,227,79,.09); box-shado
   .env-stage.env-three.env-two { display: block; }
   .env-split.env-two .env-overlay { inset: 10px 10px auto 60px !important; width: auto !important; }
 }
+/* environmental data title: smaller, on one line across the full width */
+.env .page-h1 { font-size: clamp(1.5rem, 2.8vw, 2.75rem) !important; max-width: none !important; line-height: 1.1; }
+@media (min-width: 900px) { .env .page-h1 { white-space: nowrap; } }
