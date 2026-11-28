@@ -371,6 +371,45 @@
         .on('click', function (e) { L.DomEvent.stopPropagation(e); setPoint(p.lat, p.lon, p); }).addTo(map);
     });
     if (window.gdMapTools) window.gdMapTools(map, { home: [[-60, -170], [75, 175]], base: baseLayer, onLocate: function (ll) { setPoint(+ll[0].toFixed(4), +ll[1].toFixed(4), null, { name: t('Your location'), sub: '' }); } });
+    // ocean layers from NASA GIBS on top of the map (the same WMTS services can be added to ArcGIS)
+    var WMTS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi?SERVICE=WMTS&REQUEST=GetCapabilities';
+    var OCEAN = [
+      ['GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies', 'Sea temperature anomaly (El Niño)', 7, 1],
+      ['GHRSST_L4_MUR_Sea_Surface_Temperature', 'Sea temperature', 7, 1],
+      ['VIIRS_NOAA20_Chlorophyll_a', 'Chlorophyll-a (phytoplankton) · VIIRS NOAA-20', 7, 1],
+      ['VIIRS_NOAA21_Chlorophyll_a', 'Chlorophyll-a · VIIRS NOAA-21', 7, 1],
+      ['S3A_OLCI_Chlorophyll_a', 'Chlorophyll-a · Sentinel-3A', 7, 2],
+      ['OCI_PACE_Chlorophyll_a', 'Chlorophyll-a · PACE', 7, 1],
+      ['SMAP_L3_Sea_Surface_Salinity_CAP_8Day_RunningMean', 'Sea surface salinity · SMAP', 6, 4],
+      ['IMERG_Precipitation_Rate', 'Rainfall · GPM IMERG', 6, 1],
+      ['VIIRS_NOAA20_Photosynthetically_Available_Radiation', 'Sunlight for photosynthesis (PAR)', 7, 1]
+    ];
+    var ocLayer = null;
+    var head = document.querySelector('.env-float-head');
+    var ocBox = document.createElement('div'); ocBox.className = 'env-ocean';
+    ocBox.innerHTML = '<label class="env-lbl" for="env-ocean">' + esc(t('Ocean layer on the map (NASA)')) + '</label>' +
+      '<select id="env-ocean"><option value="">' + esc(t('None')) + '</option>' + OCEAN.map(function (o, i) { return '<option value="' + i + '">' + esc(t(o[1])) + '</option>'; }).join('') + '</select>' +
+      '<details class="env-services"><summary>' + esc(t('Services for ArcGIS and other viewers')) + '</summary>' +
+      '<p>' + esc(t('Add this WMTS service in ArcGIS (Add layer › From the web › WMTS) and choose the layer by its name:')) + '</p>' +
+      '<div class="svc-url"><code>' + esc(WMTS) + '</code><button type="button" class="svc-copy" data-copy="' + esc(WMTS) + '">' + esc(t('Copy')) + '</button></div>' +
+      '<ul>' + OCEAN.map(function (o) { return '<li><b>' + esc(t(o[1])) + '</b><code>' + esc(o[0]) + '</code><button type="button" class="svc-copy" data-copy="' + esc(o[0]) + '">' + esc(t('Copy')) + '</button></li>'; }).join('') + '</ul>' +
+      '<p class="src-line"><b>' + esc(t('Source:')) + '</b> NASA Global Imagery Browse Services (GIBS), NASA EOSDIS.</p></details>';
+    head.appendChild(ocBox);
+    $('env-ocean').addEventListener('change', function () {
+      if (ocLayer) { map.removeLayer(ocLayer); ocLayer = null; }
+      var o = OCEAN[+this.value]; if (!o) return;
+      var d = new Date(Date.now() - o[3] * 864e5).toISOString().slice(0, 10);
+      ocLayer = L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/' + o[0] + '/default/' + d + '/GoogleMapsCompatible_Level' + o[2] + '/{z}/{y}/{x}.png',
+        { maxNativeZoom: o[2], maxZoom: 13, opacity: .85, attribution: 'NASA GIBS' }).addTo(map);
+      if (map.getZoom() > 6) map.setZoom(5);
+    });
+    ocBox.addEventListener('click', function (e) {
+      var b = e.target.closest('.svc-copy'); if (!b) return;
+      var v = b.getAttribute('data-copy');
+      (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () {
+        if (window.gdToast) window.gdToast(t('Copied'));
+      }, function () { window.prompt(t('Copy this link'), v); });
+    });
     marker = L.circleMarker([state.lat, state.lon], { radius: 11, weight: 3, color: '#ffffff', fillColor: '#b6e34f', fillOpacity: .35, interactive: false }).addTo(map);
     map.on('click', function (e) { setPoint(+e.latlng.lat.toFixed(4), +e.latlng.lng.toFixed(4), null); });
     map.once('focus', function () { map.scrollWheelZoom.enable(); });

@@ -1451,3 +1451,18 @@ section.env { min-height: 0 !important; padding-bottom: 22px; }
 .em-list a { color: var(--lime); text-decoration: none; font-weight: 800; }
 .em-none { color: var(--muted); font-size: .88rem; }
 @media (prefers-reduced-motion: reduce) { .em-mk span, .em-dot { animation: none; } }
+/* env page: ocean layers and services */
+.env-ocean { margin-top: 10px; }
+.env-ocean select { width: 100%; min-width: 0; padding: 9px 34px 9px 12px; border-radius: 12px; color-scheme: dark; background-color: #153d2c; color: #fff; }
+.env-services { margin-top: 8px; font-size: .8rem; }
+.env-services summary { cursor: pointer; font-weight: 700; color: var(--lime); }
+.env-services p { margin: 8px 0; color: var(--hud-muted); }
+.env-services ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 210px; overflow: auto; }
+.env-services li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 7px 9px; border-radius: 10px; background: rgba(255,255,255,.04); }
+.env-services li b { grid-column: 1; font-size: .78rem; }
+.env-services code, .svc-url code { font-size: .7rem; color: #d7f36b; word-break: break-all; }
+.env-services li code { grid-column: 1; }
+.env-services li .svc-copy { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.svc-url { display: flex; gap: 8px; align-items: center; padding: 8px 9px; border-radius: 10px; background: rgba(0,0,0,.25); margin-bottom: 8px; }
+.svc-copy { flex: none; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(182,227,79,.5); background: none; color: var(--lime); font: 700 .72rem var(--font); cursor: pointer; }
+.svc-copy:hover { background: rgba(182,227,79,.12); }
