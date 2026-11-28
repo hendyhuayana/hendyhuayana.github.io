@@ -28,7 +28,7 @@
   --ring: #164030;
   --shadow: 0 10px 30px rgba(0, 0, 0, .18);
   --radius: 18px;
-  --font: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --display: "Fraunces", Georgia, "Times New Roman", serif;
   --hud: rgba(12, 38, 26, .84);
   --hud-line: rgba(255, 255, 255, .12);
@@ -1012,11 +1012,11 @@ html, body { overflow-x: clip; }
   .hero .eyebrow { font-size: .68rem; }
   .hero .handle { display: none; }
 }
-
+/* running text: aligned left, without hyphens, so words keep even spacing (justified text opened big gaps) */
 /* straight edges on both sides for running text (justified, with hyphenation) */
 .explain p, .explain > div > p, .proj-note, .sec-lede, .xp p, .xp li, .ex-simple, .ex-how li, .tl-item li, .tl-item p:not(.tl-org):not(.tl-sub), .cta-intro p, .card-sub.proj-note,
 .r-card > p:not(.r-status), .path-card span:not(.path-n), .car-text, .svc p, .layer-info, .sources p, .study-body p, .method p, .limits li, .why p, .credits p {
-  text-align: justify; -webkit-hyphens: auto; hyphens: auto; text-wrap: pretty;
+  text-align: left; -webkit-hyphens: manual; hyphens: manual; text-wrap: pretty;
 }
 .proj-note { max-width: none; }
 
@@ -1529,7 +1529,7 @@ section.env { min-height: 0 !important; padding-bottom: 22px; }
   .hero { height: calc(100vh - 116px); height: calc(100svh - 116px); min-height: 460px; max-height: none; }
 }
 
-/* ===== Typography: editorial-scientific (Fraunces titles in normal case + Source Sans 3 text) ===== */
+/* ===== Typography: editorial-scientific (Fraunces titles in normal case + Geist text) ===== */
 h1, h2, h3, .page-h1, .block-h, .xp h3, .foot-name b, .env-place b, .env-h3, .gw-box h2, .env-step, .env-tabs button b,
 .pc-head b, .em-head h3, .comp-name, .comp-dh, .nm b {
   font-family: var(--display) !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: -.015em !important; }
@@ -1562,15 +1562,15 @@ h1, h2, h3, .page-h1, .block-h, .xp h3, .foot-name b, .env-place b, .env-h3, .gw
 .tp-demo { margin: 22px 0 22px 0; padding: 18px; border-radius: 16px; background: #0f2d1f; color: #e8f1ea; min-width: 0; align-self: start; }
 .tp-demo .skeleton.tall { height: 340px; }
 .dm-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-.dm-live { display: inline-flex; align-items: center; gap: 7px; font: 600 .68rem/1 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); }
+.dm-live { display: inline-flex; align-items: center; gap: 7px; font: 600 .68rem/1 "Geist Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); }
 .dm-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); animation: em-pulse 2s infinite; --c: var(--lime); }
 .dm-title { font: 600 1.05rem/1.25 var(--display); color: #fff; }
 .dm-svg { display: block; width: 100%; height: auto; overflow: visible; }
-.dm-svg text { font: 500 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #9fb5a6; }
+.dm-svg text { font: 500 11px "Geist Mono", ui-monospace, Menlo, monospace; fill: #9fb5a6; }
 .dm-line { fill: none; stroke: var(--lime); stroke-width: 2; stroke-linejoin: round; }
 .dm-line.warm { stroke: #ff7a6b; stroke-width: 1.2; }
 .dm-zero, .dm-ref { stroke: rgba(255,255,255,.3); stroke-dasharray: 4 4; }
-.dm-mono { display: grid; gap: 0; margin: 14px 0 0; font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; }
+.dm-mono { display: grid; gap: 0; margin: 14px 0 0; font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; }
 .dm-mono > div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.1); }
 .dm-mono dt { color: #9fb5a6; } .dm-mono dd { margin: 0; color: #fff; text-align: right; }
 .dm-mono .hot { color: #ff8a7a; } .dm-mono .good { color: #8fe08a; }
@@ -1582,10 +1582,10 @@ h1, h2, h3, .page-h1, .block-h, .xp h3, .foot-name b, .env-place b, .env-h3, .gw
 .dm-fire { position: relative; } .dm-fire .dm-over { position: absolute; inset: 0; background: none; }
 .dm-list { margin: 0; padding: 0; list-style: none; }
 .dm-list li { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.1); font-size: .9rem; }
-.dm-list code { font: 500 .74rem "IBM Plex Mono", ui-monospace, monospace; color: #9fb5a6; }
+.dm-list code { font: 500 .74rem "Geist Mono", ui-monospace, monospace; color: #9fb5a6; }
 .dm-list .lv-orange b { color: #ffb36b; } .dm-list .lv-red b { color: #ff8a7a; }
 .dm-note { margin: 10px 0 0; font-size: .8rem; color: #9fb5a6; }
-.dm-src { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.1); font: 500 .72rem "IBM Plex Mono", ui-monospace, monospace; color: #9fb5a6; }
+.dm-src { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.1); font: 500 .72rem "Geist Mono", ui-monospace, monospace; color: #9fb5a6; }
 .dm-src a { color: var(--lime); }
 @media (max-width: 1100px) {
   .expertise.topics { grid-template-columns: 220px minmax(0, 1fr); }
@@ -1612,7 +1612,7 @@ h1, h2, h3, .page-h1, .block-h, .xp h3, .foot-name b, .env-place b, .env-h3, .gw
 .rs-tag { margin: 0 0 12px; font: 600 .72rem/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: #1f7a45; }
 .rs-card h3 { margin: 0 0 10px; font-size: clamp(1.35rem, 2.2vw, 1.75rem) !important; line-height: 1.15; color: var(--ink); }
 .rs-card > p:not(.rs-tag) { margin: 0 0 18px; color: var(--ink-2); max-width: 52ch; }
-.rs-sheet { margin: 0 0 22px; font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .82rem; }
+.rs-sheet { margin: 0 0 22px; font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .82rem; }
 .rs-sheet > div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
 .rs-sheet > div:last-child { border-bottom: 1px solid var(--line); }
 .rs-sheet dt { color: var(--ink-2); } .rs-sheet dd { margin: 0; color: var(--ink); }
@@ -1659,3 +1659,6 @@ h1, h2, h3, .page-h1, .block-h, .xp h3, .foot-name b, .env-place b, .env-h3, .gw
 /* on dark sections the marker sits under the words, so white letters stay readable */
 .hl { background-image: linear-gradient(transparent 86%, var(--lime) 86%, var(--lime) 97%, transparent 97%) !important; }
 .sec-light .hl, .closing .hl { background-image: linear-gradient(transparent 64%, rgba(182,227,79,.75) 64%, rgba(182,227,79,.75) 92%, transparent 92%) !important; }
+/* body text: Geist, a little tighter so letters and lines don't look spread out */
+body { line-height: 1.55; letter-spacing: -.005em; }
+.sec-lede, .lede, .xp p, .explain p { line-height: 1.55; }
