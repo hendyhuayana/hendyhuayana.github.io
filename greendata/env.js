@@ -391,8 +391,8 @@
     sel.addEventListener('change', function () { var p = PLACES.find(function (x) { return x.id === sel.value; }); if (p) setPoint(p.lat, p.lon, p, null, 9); });
 
     map = L.map('env-map', { zoomControl: true, scrollWheelZoom: false, attributionControl: true, zoomSnap: 0.25, minZoom: 2, worldCopyJump: true }).setView([-10, -60], 3);
-    var baseLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13, attribution: 'Esri, Maxar, Earthstar Geographics' }).addTo(map);
-    var labelsLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13 }).addTo(map);
+    var baseLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13, maxNativeZoom: 17, tileSize: 128, zoomOffset: 1, attribution: 'Esri, Maxar, Earthstar Geographics' }).addTo(map);
+    var labelsLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13, detectRetina: true }).addTo(map);
     // department boundaries (INEI via github.com/juaneladio/peru-geojson, MPL-2.0)
     getJSON('../data/peru_departments.geojson', 1).then(function (g) {
       var deps = L.geoJSON(g, {
