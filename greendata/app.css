@@ -1537,3 +1537,69 @@ h1, h2, h3, .page-h1, .block-h, .xp h3, .foot-name b, .env-place b, .env-h3, .gw
 .comp-name { font-size: 1.3rem !important; }
 .wm { font-family: var(--display) !important; font-weight: 700 !important; }
 .env .page-h1 { font-size: clamp(2rem, 4.5vw, 4.1rem) !important; line-height: 1.05; }
+
+/* ===== My topics: side menu · text · live example ===== */
+.expertise.topics { display: grid !important; grid-template-columns: 250px minmax(0, 1fr) minmax(0, 1.05fr); gap: 0; margin: 0; padding: 0; overflow: visible;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.tp-menu { display: flex; flex-direction: column; gap: 2px; padding: 22px 18px 22px 0; border-right: 1px solid var(--line); }
+.tp-tab { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: none; color: var(--ink-2); font: 500 .95rem/1.25 var(--font); text-align: left; cursor: pointer; transition: background .15s, color .15s; }
+.tp-tab .svc-ico { flex: none; width: 32px; height: 32px; margin: 0; border-radius: 9px; background: transparent; border: 1px solid var(--line); color: var(--ink-2); }
+.tp-tab .svc-ico svg { width: 18px; height: 18px; }
+.tp-tab:hover { background: rgba(15,45,31,.05); color: var(--ink); }
+.tp-tab[aria-selected="true"] { background: rgba(15,45,31,.07); color: var(--ink); font-weight: 600; }
+.tp-tab[aria-selected="true"] .svc-ico { background: var(--lime); border-color: var(--lime); color: #0f2d1f; }
+.tp-tab:focus-visible { outline: 2px solid #1f7a45; outline-offset: 2px; }
+.tp-main { padding: 30px 34px; min-width: 0; }
+.topics .xp { display: block; padding: 0; background: none !important; border: 0 !important; box-shadow: none !important; transform: none !important; grid-column: auto; }
+.topics .xp::before { display: none; }
+.topics .xp[hidden] { display: none; }
+.tp-kicker { margin: 0 0 12px; font: 600 .72rem/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.topics .xp h3 { margin: 0 0 12px; font-size: clamp(1.6rem, 2.6vw, 2.2rem) !important; line-height: 1.1; color: var(--ink); }
+.topics .xp p { font-size: 1rem; max-width: 52ch; }
+.topics .xp ul { display: block; margin: 16px 0 22px; padding: 0; list-style: none; }
+.topics .xp li { position: relative; margin: 0 0 10px; padding-left: 18px; font-size: .92rem; }
+.topics .xp li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #1f7a45; }
+.tp-demo { margin: 22px 0 22px 0; padding: 18px; border-radius: 16px; background: #0f2d1f; color: #e8f1ea; min-width: 0; align-self: start; }
+.tp-demo .skeleton.tall { height: 340px; }
+.dm-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.dm-live { display: inline-flex; align-items: center; gap: 7px; font: 600 .68rem/1 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); }
+.dm-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); animation: em-pulse 2s infinite; --c: var(--lime); }
+.dm-title { font: 600 1.05rem/1.25 var(--display); color: #fff; }
+.dm-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dm-svg text { font: 500 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #9fb5a6; }
+.dm-line { fill: none; stroke: var(--lime); stroke-width: 2; stroke-linejoin: round; }
+.dm-line.warm { stroke: #ff7a6b; stroke-width: 1.2; }
+.dm-zero, .dm-ref { stroke: rgba(255,255,255,.3); stroke-dasharray: 4 4; }
+.dm-mono { display: grid; gap: 0; margin: 14px 0 0; font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; }
+.dm-mono > div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.1); }
+.dm-mono dt { color: #9fb5a6; } .dm-mono dd { margin: 0; color: #fff; text-align: right; }
+.dm-mono .hot { color: #ff8a7a; } .dm-mono .good { color: #8fe08a; }
+.dm-geo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; }
+.dm-map { width: 100%; height: auto; max-height: 360px; }
+.dm-map path { fill: rgba(182,227,79,.14); stroke: var(--lime); stroke-width: .6; transition: fill .15s; }
+.dm-map path:hover { fill: var(--lime); }
+.dm-img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; border-radius: 10px; background: #0b1a12; }
+.dm-fire { position: relative; } .dm-fire .dm-over { position: absolute; inset: 0; background: none; }
+.dm-list { margin: 0; padding: 0; list-style: none; }
+.dm-list li { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.1); font-size: .9rem; }
+.dm-list code { font: 500 .74rem "IBM Plex Mono", ui-monospace, monospace; color: #9fb5a6; }
+.dm-list .lv-orange b { color: #ffb36b; } .dm-list .lv-red b { color: #ff8a7a; }
+.dm-note { margin: 10px 0 0; font-size: .8rem; color: #9fb5a6; }
+.dm-src { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.1); font: 500 .72rem "IBM Plex Mono", ui-monospace, monospace; color: #9fb5a6; }
+.dm-src a { color: var(--lime); }
+@media (max-width: 1100px) {
+  .expertise.topics { grid-template-columns: 220px minmax(0, 1fr); }
+  .tp-demo { grid-column: 2; margin: 0 0 24px 34px; }
+}
+@media (max-width: 720px) {
+  .expertise.topics { display: block !important; margin: 0; padding: 0; border: 0; }
+  .tp-menu { flex-direction: row; overflow-x: auto; gap: 6px; padding: 0 16px 12px; margin: 0 -16px; border-right: 0; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+  .tp-menu::-webkit-scrollbar { display: none; }
+  .tp-tab { flex: none; width: auto; padding: 7px 12px 7px 7px; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; white-space: nowrap; }
+  .tp-tab .svc-ico { width: 26px; height: 26px; border: 0; }
+  .tp-main { padding: 20px 0 6px; }
+  .topics .xp ul { display: block; }
+  .tp-demo { margin: 6px 0 0; padding: 14px; }
+  .dm-geo { grid-template-columns: minmax(0, 1fr); }
+  .dm-map { max-height: 300px; }
+}
