@@ -1,5 +1,5 @@
-/* Hendy in Green Data · Quiulacocha thesis app
- * Every number comes from data/thesis_results.json (or data/thesis_demo.json with ?demo=1).
+/* Hendy in Green Data · Quiulacocha study app
+ * Every number comes from data/study_results.json (or data/study_demo.json with ?demo=1).
  */
 (function () {
   'use strict';
@@ -19,8 +19,8 @@
   function tile(k, v, unit, status, note) {
     return '<div class="tile"><div class="k">' + k + '</div><div class="v">' + v + (unit ? '<small>' + unit + '</small>' : '') + '</div>' + status + (note ? '<div class="note">' + note + '</div>' : '') + '</div>';
   }
-  // ---------------------------------------------------------------- Thesis: Quiulacocha (all numbers come from data/thesis_results.json)
-  var thesis = null, thesisMap = null;
+  // ---------------------------------------------------------------- Study: Quiulacocha (all numbers come from data/study_results.json)
+  var study = null, studyMap = null;
   function num(v) { return typeof v === 'number' && isFinite(v); }
   // show numbers exactly as entered in the data file (no added or dropped decimals beyond 6)
   function tfmt(v) { return num(v) ? v.toLocaleString(LOC, { maximumFractionDigits: 6 }) : '–'; }
@@ -58,33 +58,33 @@
 
   function renderThesisMap(d) {
     var pts = (d.sampling && d.sampling.points || []).filter(function (p) { return num(p.lat) && num(p.lon); });
-    if (d.sampling && d.sampling.date) $('thesis-site').textContent = tr('{0} · sampled {1}', tr(d.sampling.site || 'Quiulacocha, Pasco, Peru'), dLong(d.sampling.date));
+    if (d.sampling && d.sampling.date) $('study-site').textContent = tr('{0} · sampled {1}', tr(d.sampling.site || 'Quiulacocha, Pasco, Peru'), dLong(d.sampling.date));
     if (!pts.length) return;
-    $('thesis-map').hidden = false; $('thesis-map-empty').hidden = true;
-    if (thesisMap) { thesisMap.remove(); }
-    thesisMap = L.map('thesis-map', { scrollWheelZoom: false, attributionControl: true });
+    $('study-map').hidden = false; $('study-map-empty').hidden = true;
+    if (studyMap) { studyMap.remove(); }
+    studyMap = L.map('study-map', { scrollWheelZoom: false, attributionControl: true });
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 18, attribution: 'Imagery: Esri, Maxar, Earthstar Geographics'
-    }).addTo(thesisMap);
+    }).addTo(studyMap);
     var group = L.featureGroup(pts.map(function (p) {
       return L.circleMarker([p.lat, p.lon], { radius: 8, weight: 3, color: '#ffffff', fillColor: '#b6e34f', fillOpacity: 1 })
         .bindTooltip(esc(p.id), { permanent: true, direction: 'right', offset: [8, 0], className: 'gd-tip' })
         .bindPopup('<b>' + esc(p.id) + '</b>' + (p.description ? '<br>' + esc(p.description) : '') + '<br>' + fmt(p.lat, 5) + ', ' + fmt(p.lon, 5));
-    })).addTo(thesisMap);
-    if (pts.length === 1) thesisMap.setView([pts[0].lat, pts[0].lon], 15);
-    else thesisMap.fitBounds(group.getBounds(), { padding: [40, 40], maxZoom: 16 });
+    })).addTo(studyMap);
+    if (pts.length === 1) studyMap.setView([pts[0].lat, pts[0].lon], 15);
+    else studyMap.fitBounds(group.getBounds(), { padding: [40, 40], maxZoom: 16 });
   }
 
   function renderThesisConc(d) {
     var std = d.standard || {}, rows = (d.metals || []).filter(function (m) {
       return num(m.initial_mg_L) && (num(m.final_pitahaya_mg_L) || num(m.final_zapallo_mg_L));
     });
-    $('thesis-conc').hidden = !rows.length;
+    $('study-conc').hidden = !rows.length;
     if (!rows.length) return false;
-    $('thesis-std').innerHTML = std.short_name
+    $('study-std').innerHTML = std.short_name
       ? tr('In mg/L, compared with {0}', (std.url ? '<a href="' + esc(std.url) + '">' + esc(std.short_name) + '</a>' : esc(std.short_name)) + (std.note ? ' · ' + esc(std.note) : '')) + '.'
       : tr('In mg/L.');
-    var grid = $('thesis-conc-grid'); grid.innerHTML = '';
+    var grid = $('study-conc-grid'); grid.innerHTML = '';
     rows.forEach(function (m) {
       var bars = [{ label: 'Raw', v: m.initial_mg_L, color: 'var(--initial)' }]
         .concat(BIO.map(function (b) { return { label: b.label, v: m['final_' + b.key + '_mg_L'], color: b.color }; }))
@@ -118,7 +118,7 @@
       box.innerHTML = svg;
       bindBarTips(box, box.querySelector('svg'), W, H, tips);
     });
-    $('thesis-conc-table').innerHTML = '<div class="table-scroll"><table><thead><tr><th>' + tr('Metal') + '</th><th class="n">' + tr('Raw (mg/L)') + '</th><th class="n">Pitahaya (mg/L)</th><th class="n">Zapallo (mg/L)</th><th class="n">' + tr('Limit (mg/L)') + '</th></tr></thead><tbody>' +
+    $('study-conc-table').innerHTML = '<div class="table-scroll"><table><thead><tr><th>' + tr('Metal') + '</th><th class="n">' + tr('Raw (mg/L)') + '</th><th class="n">Pitahaya (mg/L)</th><th class="n">Zapallo (mg/L)</th><th class="n">' + tr('Limit (mg/L)') + '</th></tr></thead><tbody>' +
       rows.map(function (m) { return '<tr><td>' + esc(m.metal) + '</td><td class="n">' + tfmt(m.initial_mg_L) + '</td><td class="n">' + tfmt(m.final_pitahaya_mg_L) + '</td><td class="n">' + tfmt(m.final_zapallo_mg_L) + '</td><td class="n">' + tfmt(m.limit_mg_L) + '</td></tr>'; }).join('') +
       '</tbody></table></div>';
     return true;
@@ -127,9 +127,9 @@
   function renderThesisRemoval(d) {
     var rows = (d.metals || []).map(function (m) { return { metal: m.metal, v: BIO.map(function (b) { return removalOf(m, b.key); }) }; })
       .filter(function (r) { return r.v.some(num); });
-    $('thesis-removal').hidden = !rows.length;
+    $('study-removal').hidden = !rows.length;
     if (!rows.length) return false;
-    var box = $('thesis-removal-chart');
+    var box = $('study-removal-chart');
     var W = Math.max(300, box.clientWidth || 600), rowH = 46, m = { t: 10, r: 46, b: 26, l: 34 };
     var H = m.t + rows.length * rowH + m.b, iw = W - m.l - m.r;
     var all = []; rows.forEach(function (r) { r.v.forEach(function (x) { if (num(x)) all.push(x); }); });
@@ -158,7 +158,7 @@
     svg += '</svg>';
     box.innerHTML = svg;
     bindBarTips(box, box.querySelector('svg'), W, H, tips);
-    $('thesis-removal-table').innerHTML = '<table><thead><tr><th>' + tr('Metal') + '</th><th class="n">Pitahaya (%)</th><th class="n">Zapallo macre (%)</th></tr></thead><tbody>' +
+    $('study-removal-table').innerHTML = '<table><thead><tr><th>' + tr('Metal') + '</th><th class="n">Pitahaya (%)</th><th class="n">Zapallo macre (%)</th></tr></thead><tbody>' +
       rows.map(function (r) { return '<tr><td>' + esc(r.metal) + '</td><td class="n">' + fmt(r.v[0], 1) + '</td><td class="n">' + fmt(r.v[1], 1) + '</td></tr>'; }).join('') + '</tbody></table>';
     return true;
   }
@@ -173,26 +173,26 @@
       return '<div class="opt"><h4><i class="sq-key" style="background:' + b.color + '"></i>' + esc(tr(b.label)) + '</h4><dl>' +
         items.map(function (f) { return '<dt>' + tr(f[1]) + '</dt><dd>' + tfmt(o[f[0]]) + (f[2] ? ' ' + f[2] : '') + '</dd>'; }).join('') + '</dl></div>';
     }).join('');
-    $('thesis-optimal').hidden = !cards;
-    $('thesis-optimal-grid').innerHTML = cards;
+    $('study-optimal').hidden = !cards;
+    $('study-optimal-grid').innerHTML = cards;
     return !!cards;
   }
 
   function renderThesisRF(d) {
     var rf = d.random_forest || {}, has = num(rf.r2_test) || num(rf.rmse_test);
-    $('thesis-rf').hidden = !has;
+    $('study-rf').hidden = !has;
     if (!has) return false;
-    $('thesis-rf-sub').textContent = (rf.target ? tr('Predicts {0}.', rf.target) + ' ' : '') + (rf.validation ? tr('Validation: {0}.', rf.validation) : '');
+    $('study-rf-sub').textContent = (rf.target ? tr('Predicts {0}.', rf.target) + ' ' : '') + (rf.validation ? tr('Validation: {0}.', rf.validation) : '');
     var t = [];
     if (num(rf.r2_test)) t.push(tile('R² (test)', fmt(rf.r2_test, 2), '', '', ''));
     if (num(rf.rmse_test)) t.push(tile('RMSE (test)', tfmt(rf.rmse_test), esc(rf.rmse_unit || ''), '', ''));
     if (num(rf.n_train) || num(rf.n_test)) t.push(tile(tr('Samples'), fmt(rf.n_train) + ' / ' + fmt(rf.n_test), '', '', tr('train / test')));
-    $('thesis-rf-metrics').innerHTML = t.join('');
+    $('study-rf-metrics').innerHTML = t.join('');
     var imp = (rf.feature_importance || []).filter(function (f) { return f.feature && num(f.importance); })
       .sort(function (a, b) { return b.importance - a.importance; });
-    $('thesis-rf-imp-wrap').hidden = !imp.length;
+    $('study-rf-imp-wrap').hidden = !imp.length;
     if (imp.length) {
-      var box = $('thesis-rf-imp'), W = Math.max(280, box.clientWidth || 400), rowH = 26, m = { t: 4, r: 44, b: 4, l: 110 };
+      var box = $('study-rf-imp'), W = Math.max(280, box.clientWidth || 400), rowH = 26, m = { t: 4, r: 44, b: 4, l: 110 };
       var H = m.t + imp.length * rowH + m.b, iw = W - m.l - m.r, mx = Math.max.apply(null, imp.map(function (f) { return f.importance; })) || 1;
       var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(tr('Random Forest variable importance')) + '">', tips = [];
       imp.forEach(function (f, i) {
@@ -210,16 +210,16 @@
   }
 
   function renderThesis() {
-    var d = thesis; if (!d) return;
+    var d = study; if (!d) return;
     renderThesisMap(d);
-    if (num(d.design && d.design.jar_test_runs)) $('thesis-runs').textContent = ' (' + tr('{0} runs', fmt(d.design.jar_test_runs)) + ')';
+    if (num(d.design && d.design.jar_test_runs)) $('study-runs').textContent = ' (' + tr('{0} runs', fmt(d.design.jar_test_runs)) + ')';
     var any = [renderThesisConc(d), renderThesisRemoval(d), renderThesisOptimal(d), renderThesisRF(d)].some(Boolean);
     var img = d.idw_map_image;
-    if (img && /^img\/[\w.\-\/]+\.(png|jpe?g|webp)$/i.test(img)) { $('thesis-idw-img').src = BASE + img; $('thesis-idw').hidden = false; any = true; }
-    $('thesis-soon').hidden = any;
-    $('thesis-badge').textContent = tr(d.status === 'final' ? 'Research results' : any ? 'Preliminary results · research in progress' : 'Research in progress');
+    if (img && /^img\/[\w.\-\/]+\.(png|jpe?g|webp)$/i.test(img)) { $('study-idw-img').src = BASE + img; $('study-idw').hidden = false; any = true; }
+    $('study-soon').hidden = any;
+    $('study-badge').textContent = tr(d.status === 'final' ? 'Research results' : any ? 'Preliminary results · research in progress' : 'Research in progress');
     var lim = (d.limitations || []).filter(function (x) { return typeof x === 'string' && x.trim(); });
-    if (lim.length) $('thesis-limits').innerHTML = lim.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    if (lim.length) $('study-limits').innerHTML = lim.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
   }
   function loadThesis() {
     var demo = /[?&]demo=1\b/.test(location.search);
@@ -227,9 +227,9 @@
       var ban = document.createElement('div');
       ban.className = 'demo-banner'; ban.setAttribute('role', 'alert');
       ban.textContent = tr('DEMO DATA — NOT REAL RESULTS');
-      $('thesis').prepend(ban);
+      $('study').prepend(ban);
     }
-    return fetchJSON(BASE + (demo ? 'data/thesis_demo.json' : 'data/thesis_results.json')).then(function (d) { thesis = d; renderThesis(); })
+    return fetchJSON(BASE + (demo ? 'data/study_demo.json' : 'data/study_results.json')).then(function (d) { study = d; renderThesis(); })
       .catch(function (e) { console.error(e); });
   }
 
@@ -237,8 +237,8 @@
   loadThesis();
   var lastW = window.innerWidth, rt;
   window.addEventListener('resize', function () {
-    if (window.innerWidth === lastW || !thesis) return;
+    if (window.innerWidth === lastW || !study) return;
     lastW = window.innerWidth; clearTimeout(rt);
-    rt = setTimeout(function () { renderThesisRemoval(thesis); renderThesisRF(thesis); }, 150);
+    rt = setTimeout(function () { renderThesisRemoval(study); renderThesisRF(study); }, 150);
   });
 })();

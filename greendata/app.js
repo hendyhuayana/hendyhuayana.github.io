@@ -353,6 +353,7 @@
       CHL: 'In central Chile, El Niño tends to bring wetter winters.'
     };
     fetchJSON('data/nino_neighbours.geojson').then(function (g) {
+      if ($('fig-co')) $('fig-co').textContent = 1 + g.features.length; // Peru + neighbours drawn on the map
       L.geoJSON(g, {
         style: { color: '#d7f36b', weight: 1.2, opacity: .75, dashArray: '4 3', fill: true, fillOpacity: 0 },
         onEachFeature: function (f, layer) {
@@ -1039,6 +1040,7 @@
     fetchJSON('data/emergencies.json?h=' + Math.floor(Date.now() / 3600e3)).then(function (d) {
       var ev = (d.events || []);
       live.emerg = ev.length; updateTicker();
+      if ($('fig-em')) $('fig-em').textContent = ev.length;
       var layer = L.layerGroup();
       ev.forEach(function (e) {
         if (e.lat == null || e.lon == null) return;
@@ -1084,14 +1086,16 @@
   }
 
   // ---------------------------------------------------------------- proof strip
+  // closing figures: every number is counted by the page itself
   function renderProof() {
-    var sats = 'GHRSST · GPM · MODIS · VIIRS · SMAP';
-    $('proof').innerHTML =
-      '<div><b>' + Object.keys(LAYERS).length + '</b><span>' + t('daily satellite layers') + '</span></div>' +
-      '<div><b>' + (CITIES.length + RIVERS.length) + '</b><span>' + t('cities and rivers monitored') + '</span></div>' +
-      '<div><b>' + (new Date().getUTCFullYear() - 1981) + '</b><span>' + t('years of El Niño data') + '</span></div>' +
-      '<div><b>0</b><span>' + t('backend servers: static site on open data') + '</span></div>' +
-      '<div style="flex-basis:100%"><span>' + t('Satellites and models: {0} · Copernicus CAMS and GloFAS · NOAA CPC', sats) + '</span></div>';
+    var box = $('figures'); if (!box) return;
+    function fig(v, label, id) { return '<div class="fig"><b' + (id ? ' id="' + id + '"' : '') + '>' + v + '</b><span>' + esc(t(label)) + '</span></div>'; }
+    box.innerHTML =
+      fig(Object.keys(LAYERS).length, 'satellite layers on the map') +
+      fig(new Date().getUTCFullYear() - 1981, 'years of El Niño data') +
+      fig(CITIES.length + RIVERS.length, 'cities and rivers monitored') +
+      fig(live.emerg != null ? live.emerg : '–', 'active El Niño emergencies', 'fig-em') +
+      fig('–', 'countries followed for El Niño', 'fig-co');
   }
 
   // ---------------------------------------------------------------- init

@@ -432,6 +432,18 @@
       ['https://www.tiktok.com/@hendy.greendata', 'TikTok', '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>']
     ];
     var brand = foot.querySelector('.brand'); if (brand) brand.hidden = true;
+    // three columns: explore · data & sources · contact & collaborations
+    var B = document.body.getAttribute('data-base') || '';
+    var src = foot.querySelector('.sources');
+    var cols = el('div', 'foot-cols');
+    function lk(h, txt) { return '<li><a href="' + h + '">' + esc(t(txt)) + '</a></li>'; }
+    cols.innerHTML = '<div class="fc"><p class="fc-h">' + esc(t('Explore')) + '</p><ul>' +
+        lk(B + '#satellite', 'Satellite observatory') + lk(B + 'environment/', 'Environmental data') + lk(B + 'research/', 'Scientific research') + lk(B + '#about', 'About me') + '</ul></div>' +
+      '<div class="fc fc-src"><p class="fc-h">' + esc(t('Data & sources')) + '</p></div>' +
+      '<div class="fc"><p class="fc-h">' + esc(t('Contact & collaborations')) + '</p><ul>' +
+        lk(B + '#contact', 'Collaborate on research') + lk(B + '#contact', 'Contact') + '</ul></div>';
+    wrap.insertBefore(cols, wrap.firstChild);
+    if (src) cols.querySelector('.fc-src').appendChild(src);
     var fine = foot.querySelector('.fine');
     var big = el('div', 'foot-giant');
     big.innerHTML = '<svg viewBox="0 0 1000 118" role="img" aria-label="Hendy in Green Data"><text x="2" y="104" textLength="996" lengthAdjust="spacingAndGlyphs">HENDY<tspan class="in" dx="10">in</tspan><tspan class="g" dx="10">GREEN</tspan><tspan dx="12">DATA</tspan></text></svg>';
