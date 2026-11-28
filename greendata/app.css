@@ -1828,3 +1828,4 @@ button.f-row[aria-selected="true"] { background: rgba(182,227,79,.09); box-shado
   .env-three .env-float-head { display: contents; }
   .env-three .env-search { grid-area: s; } .env-three .env-ocean { grid-area: o; margin: 0; } .env-three .env-lbl { display: none; } .env-three .env-place-list { grid-area: l; }
 }
+.env-search-lbl { display: block; margin: 0 0 8px; color: #fff !important; font-size: .74rem !important; letter-spacing: .1em; }

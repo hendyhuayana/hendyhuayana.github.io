@@ -461,7 +461,7 @@
       '<div class="svc-url"><code>' + esc(WMTS) + '</code><button type="button" class="svc-copy" data-copy="' + esc(WMTS) + '">' + esc(t('Copy')) + '</button></div>' +
       '<ul>' + OCEAN.map(function (o) { return '<li><b>' + esc(t(o[1])) + '</b><code>' + esc(o[0]) + '</code><button type="button" class="svc-copy" data-copy="' + esc(o[0]) + '">' + esc(t('Copy')) + '</button></li>'; }).join('') + '</ul>' +
       '<p class="src-line"><b>' + esc(t('Source:')) + '</b> NASA Global Imagery Browse Services (GIBS), NASA EOSDIS.</p></details>';
-    head.insertBefore(ocBox, head.querySelector('.env-lbl'));
+    head.insertBefore(ocBox, head.querySelector('label[for="env-place"]'));
     $('env-ocean').addEventListener('change', function () {
       if (ocLayer) { map.removeLayer(ocLayer); ocLayer = null; }
       var o = OCEAN[+this.value]; if (!o) return;
