@@ -52,23 +52,21 @@
 
   </section>
 
-  <section class="env-stage env-split env-three" aria-label="Environmental data map">
-    <div class="env-places">
-      <aside class="env-float" aria-label="Environmental data">
+  <section class="env-stage env-split env-three env-two" aria-label="Environmental data map">
+    <div class="env-map-col">
+      <div class="env-map" id="env-map" role="application" aria-label="Map: tap to choose a point"></div>
+      <aside class="env-float env-overlay" aria-label="Search a place">
         <div class="env-float-head">
-          <label class="env-lbl env-search-lbl" for="env-search">Search a place</label>
           <div class="env-search">
             <svg class="env-search-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input type="search" id="env-search" placeholder="City, park or country: Lima, Galápagos…" aria-label="Search any place in the world" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="env-results" aria-autocomplete="list">
+            <input type="search" id="env-search" placeholder="Search a place: Lima, Galápagos, Cusco…" aria-label="Search a place" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="env-results" aria-autocomplete="list">
             <ul id="env-results" class="env-results" role="listbox" hidden></ul>
           </div>
-          <label class="env-lbl" for="env-place">or a featured place · or tap the map</label>
-          <select id="env-place" class="env-place-sel"></select>
-          <div class="env-place-list" id="env-place-list" role="listbox" aria-label="Featured places"></div>
+          <label class="env-lbl" for="env-place" hidden>Featured place</label>
+          <select id="env-place" class="env-place-sel" hidden></select>
         </div>
       </aside>
     </div>
-    <div class="env-map-col"><div class="env-map" id="env-map" role="application" aria-label="Map: tap to choose a point"></div></div>
     <div class="env-side">
       <div class="env-comp" aria-label="Environmental components">
         <div class="pc-head" id="pc-head"></div>

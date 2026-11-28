@@ -1829,3 +1829,33 @@ button.f-row[aria-selected="true"] { background: rgba(182,227,79,.09); box-shado
   .env-three .env-search { grid-area: s; } .env-three .env-ocean { grid-area: o; margin: 0; } .env-three .env-lbl { display: none; } .env-three .env-place-list { grid-area: l; }
 }
 .env-search-lbl { display: block; margin: 0 0 8px; color: #fff !important; font-size: .74rem !important; letter-spacing: .1em; }
+
+/* ===== Two parts: map with a translucent search on top · components ===== */
+.env-stage.env-two { grid-template-columns: minmax(0, 1fr) minmax(360px, 460px); }
+.env-two .env-map-col { position: sticky; top: 60px; height: calc(100vh - 60px); min-height: 520px; }
+.env-overlay { position: absolute !important; z-index: 650; top: 14px; left: 64px; right: auto; bottom: auto; width: min(440px, calc(100% - 80px)); max-height: none; margin: 0 !important;
+  padding: 10px !important; border-radius: 16px !important; background: rgba(10,33,22,.45) !important; border: 1px solid rgba(255,255,255,.18) !important;
+  backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); box-shadow: 0 10px 30px rgba(0,0,0,.35); overflow: visible; }
+.env-overlay .env-float-head { padding: 0; border: 0; }
+.env-overlay .env-search { margin: 0; }
+.env-overlay .env-search input { height: 44px; background: rgba(255,255,255,.82); border-color: transparent; }
+.env-overlay .env-search input:focus { background: #fff; }
+.env-overlay .env-ocean { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 2px 0; }
+.env-overlay .env-ocean .env-lbl { margin: 0; color: #e8f1ea; font-size: .66rem; }
+.env-overlay .env-ocean select { flex: 1; min-width: 160px; margin: 0; padding: 6px 30px 6px 10px; border-radius: 10px; background-color: rgba(15,51,36,.7); font-size: .82rem; }
+.env-overlay .env-services { flex-basis: 100%; }
+.env-overlay .env-services summary { font-size: .74rem; }
+.env-overlay .env-services[open] { max-height: 46vh; overflow: auto; padding: 8px; border-radius: 10px; background: rgba(10,33,22,.9); }
+@media (max-width: 860px) {
+  .env-stage.env-two { display: block; }
+  .env-two .env-map-col { position: relative; top: 0; height: 56vh; min-height: 320px; }
+  .env-overlay { left: 56px; width: calc(100% - 68px); top: 10px; padding: 8px !important; }
+  .env-overlay .env-ocean { display: none; }
+}
+/* overlay placement wins over the older side-panel rules */
+.env-split.env-two .env-overlay { position: absolute !important; inset: 14px auto auto 64px !important; width: min(440px, calc(100% - 84px)) !important; max-height: none !important; }
+.env-stage.env-three.env-two { grid-template-columns: minmax(0, 1fr) minmax(360px, 460px); }
+@media (max-width: 860px) {
+  .env-stage.env-three.env-two { display: block; }
+  .env-split.env-two .env-overlay { inset: 10px 10px auto 60px !important; width: auto !important; }
+}
