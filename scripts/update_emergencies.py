@@ -8,6 +8,7 @@ Sources (open):
 Only real records are written; if a source fails, its list is left empty and noted in "errors".
 Run: python scripts/update_emergencies.py
 """
+import html
 import json
 import pathlib
 import urllib.parse
@@ -44,17 +45,25 @@ def gdacs():
         geo = f.get("geometry") or {}
         c = geo.get("coordinates") if geo.get("type") == "Point" else None
         lon, lat = (c[0], c[1]) if c else (None, None)
-        country = p.get("country") or ""
+        names = [c.strip() for c in (p.get("country") or "").split(",") if c.strip()]
+        ours = [c for c in names if c in COUNTRIES]
         iso = p.get("iso3") or ""
-        if not (iso in COUNTRIES.values() or any(k in country for k in COUNTRIES) or in_box(lat, lon)):
+        if not ours and iso in COUNTRIES.values():
+            ours = [k for k, v in COUNTRIES.items() if v == iso]
+        if not ours:
+            continue  # only Peru, Ecuador, Colombia, Bolivia and Chile
+        # still active: updated in the last 10 days
+        last = (p.get("todate") or "")[:10]
+        if last and last < (end - timedelta(days=10)).isoformat():
             continue
+        country = ", ".join(ours)
         out.append({
             "source": "GDACS", "type": {"FL": "flood", "DR": "drought", "TC": "cyclone"}.get(p.get("eventtype"), p.get("eventtype")),
-            "title": p.get("name") or p.get("description") or "",
+            "title": ({"FL": "Flood", "DR": "Drought", "TC": "Tropical cyclone"}.get(p.get("eventtype"), "Event")) + " · " + country,
             "country": country, "lat": lat, "lon": lon,
             "level": (p.get("alertlevel") or "").lower(),
             "from": (p.get("fromdate") or "")[:10], "to": (p.get("todate") or "")[:10],
-            "url": (p.get("url") or {}).get("report") if isinstance(p.get("url"), dict) else p.get("url"),
+            "url": html.unescape((p.get("url") or {}).get("report") if isinstance(p.get("url"), dict) else (p.get("url") or "")),
         })
     return out
 
@@ -68,7 +77,7 @@ def reliefweb():
         ]},
         "sort": ["date.event:desc"], "limit": 60,
     }
-    d = get("https://api.reliefweb.int/v1/disasters?appname=hendy-greendata", json.dumps(body).encode())
+    d = get("https://api.reliefweb.int/v2/disasters?appname=hendy-greendata", json.dumps(body).encode())
     out = []
     for item in d.get("data", []):
         f = item.get("fields", {})
