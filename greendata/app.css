@@ -1897,3 +1897,8 @@ button.f-row[aria-selected="true"] { background: rgba(182,227,79,.09); box-shado
   .env-two .comp-overlay { max-width: none; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
   .env-two .comp-overlay button.f-row { min-width: 0; padding: 8px; }
 }
+/* component buttons stacked vertically on the right side of the map */
+.env-two .comp-overlay { grid-template-columns: 1fr !important; width: 150px !important; max-width: none; }
+.env-two .comp-overlay button.f-row { min-width: 0; padding: 8px 12px; }
+@media (max-width: 1100px) and (min-width: 861px) { .env-two .comp-overlay { top: 14px; bottom: auto; } }
+@media (max-width: 860px) { .env-two .comp-overlay { width: auto !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
