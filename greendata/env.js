@@ -281,27 +281,42 @@
     if (tab === 'water') return '<p class="pc-big">' + (s.q != null && s.q >= 1 ? fmt(s.q) + '<small>m³/s · ' + esc(t('nearest river')) + '</small>' : fmt(s.rain, 1) + '<small>mm · ' + esc(t('rain this week')) + '</small>') + '</p>';
   }
   var seq = 0, pinned = null;
+  var TABS = ['biota', 'soil', 'air', 'water'];
+  var WHAT = { biota: 'Species seen by people nearby', soil: 'Acidity and texture of the topsoil', air: 'Fine particles in the air right now', water: 'Nearest river and rain this week' };
+  var SRC = { biota: 'iNaturalist · GBIF', soil: 'SoilGrids (ISRIC)', air: 'Copernicus CAMS', water: 'GloFAS · Open-Meteo' };
+  var datas = {};
+  function paintDetail() {
+    var box = $('comp-detail'), tab = state.tab, d = datas[tab];
+    TABS.forEach(function (x) { var b = $('cb-' + x); if (b) { b.setAttribute('aria-selected', x === tab); b.tabIndex = x === tab ? 0 : -1; } });
+    box.setAttribute('aria-labelledby', 'cb-' + tab);
+    box.innerHTML = '<h3 class="comp-dh">' + esc(t(TITLES[tab])) + ' · ' + esc(placeName()) + '</h3>' +
+      (d === undefined ? '<div class="skeleton tall"></div>' : d === null ? '<p class="pc-none">' + esc(t('This open-data service is busy right now. Please try again in a moment.')) + '</p>' : LOADERS[tab][1](d));
+  }
   function show() {
-    var panel = $('panel-env'), my = ++seq;
+    var my = ++seq;
     var sub = state.placeId ? t(regionOf()) : (state.sub || fmt(state.lat, 3) + ', ' + fmt(state.lon, 3));
     var name = placeName();
-    panel.innerHTML = '<div class="pc-head"><div><b>' + esc(name) + '</b><span>' + esc(sub) + '</span></div>' +
-      '<button type="button" class="pc-pin" id="pc-pin">' + esc(pinned ? t('Compare with {0}', pinned.name) : t('Compare with another place')) + '</button></div>' +
-      '<div id="pc-compare"></div><div class="pc-grid">' + ['biota', 'soil', 'air', 'water'].map(function (tab) {
-        return '<section class="pc-card" id="pc-' + tab + '"><h3><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[tab] + '</svg>' + esc(t(TITLES[tab])) + '</h3><div class="pc-body"><div class="skeleton"></div></div>' +
-          '<details class="pc-more"><summary>' + esc(t('See details')) + '</summary><div class="pc-detail"></div></details></section>';
-      }).join('') + '</div>';
+    $('pc-head').innerHTML = '<div><p class="kicker">' + esc(t('Environmental components of')) + '</p><b>' + esc(name) + '</b><span>' + esc(sub) + '</span></div>' +
+      '<button type="button" class="pc-pin" id="pc-pin">' + esc(pinned ? t('Compare with {0}', pinned.name) : t('Compare with another place')) + '</button>';
+    datas = {};
+    TABS.forEach(function (tab) {
+      var b = $('cb-' + tab);
+      b.querySelector('.comp-val').innerHTML = '<div class="skeleton"></div>';
+    });
+    paintDetail();
     var sums = {};
-    ['biota', 'soil', 'air', 'water'].forEach(function (tab) {
+    TABS.forEach(function (tab) {
       load(tab).then(function (d) {
         if (my !== seq) return;
-        sums[tab] = summary(tab, d);
-        var card = $('pc-' + tab); card.querySelector('.pc-body').innerHTML = headline(tab, sums[tab]);
-        card.querySelector('.pc-detail').innerHTML = LOADERS[tab][1](d);
+        datas[tab] = d; sums[tab] = summary(tab, d);
+        $('cb-' + tab).querySelector('.comp-val').innerHTML = headline(tab, sums[tab]);
+        if (tab === state.tab) paintDetail();
         renderCompare(sums, name);
       }).catch(function () {
         if (my !== seq) return;
-        $('pc-' + tab).querySelector('.pc-body').innerHTML = '<p class="pc-none">' + esc(t('This open-data service is busy right now. Please try again in a moment.')) + '</p>';
+        datas[tab] = null;
+        $('cb-' + tab).querySelector('.comp-val').innerHTML = '<p class="pc-none">' + esc(t('No data here')) + '</p>';
+        if (tab === state.tab) paintDetail();
       });
     });
     $('pc-pin').addEventListener('click', function () {
@@ -311,6 +326,32 @@
       this.textContent = t('Choose another place…');
     });
     lastSums = sums;
+  }
+  function buildBoxes() {
+    $('comp-grid').innerHTML = TABS.map(function (tab) {
+      return '<button type="button" role="tab" class="comp-box c-' + tab + '" id="cb-' + tab + '" data-tab="' + tab + '" aria-controls="comp-detail" aria-selected="false">' +
+        '<span class="comp-top"><span class="comp-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[tab] + '</svg></span>' +
+        '<span class="comp-name">' + esc(t(TITLES[tab])) + '</span></span>' +
+        '<span class="comp-what">' + esc(t(WHAT[tab])) + '</span>' +
+        '<span class="comp-val"></span>' +
+        '<span class="comp-foot"><span>' + esc(SRC[tab]) + '</span><span class="comp-go">' + esc(t('See details')) + ' →</span></span></button>';
+    }).join('');
+    var tabs = TABS.map(function (x) { return $('cb-' + x); });
+    function pick(b, focus) {
+      state.tab = b.dataset.tab; paintDetail(); if (focus) b.focus();
+      try { history.replaceState(null, '', location.search + '#' + state.tab); } catch (e) {}
+    }
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        pick(b);
+        var dt = $('comp-detail'), r = dt.getBoundingClientRect();
+        if (r.top > innerHeight - 120) dt.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      });
+      b.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); pick(tabs[(i + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); pick(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+      });
+    });
   }
   var lastSums = null;
   function renderCompare(sums, name) {
@@ -350,8 +391,8 @@
     sel.addEventListener('change', function () { var p = PLACES.find(function (x) { return x.id === sel.value; }); if (p) setPoint(p.lat, p.lon, p, null, 9); });
 
     map = L.map('env-map', { zoomControl: true, scrollWheelZoom: false, attributionControl: true, zoomSnap: 0.25, minZoom: 2, worldCopyJump: true }).setView([-10, -60], 3);
-    var baseLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13, attribution: 'Esri, HERE, Garmin, © OpenStreetMap' }).addTo(map);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13 }).addTo(map);
+    var baseLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13, attribution: 'Esri, Maxar, Earthstar Geographics' }).addTo(map);
+    var labelsLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13 }).addTo(map);
     // department boundaries (INEI via github.com/juaneladio/peru-geojson, MPL-2.0)
     getJSON('../data/peru_departments.geojson', 1).then(function (g) {
       var deps = L.geoJSON(g, {
@@ -370,7 +411,46 @@
         .bindTooltip(t(p.name), { className: 'gd-tip', direction: 'top', offset: [0, -6] })
         .on('click', function (e) { L.DomEvent.stopPropagation(e); setPoint(p.lat, p.lon, p); }).addTo(map);
     });
-    if (window.gdMapTools) window.gdMapTools(map, { home: [[-60, -170], [75, 175]], base: baseLayer, onLocate: function (ll) { setPoint(+ll[0].toFixed(4), +ll[1].toFixed(4), null, { name: t('Your location'), sub: '' }); } });
+    if (window.gdMapTools) window.gdMapTools(map, { home: [[-60, -170], [75, 175]], base: baseLayer, labels: labelsLayer, baseKey: 'sat', onLocate: function (ll) { setPoint(+ll[0].toFixed(4), +ll[1].toFixed(4), null, { name: t('Your location'), sub: '' }); } });
+    // ocean layers from NASA GIBS on top of the map (the same WMTS services can be added to ArcGIS)
+    var WMTS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi?SERVICE=WMTS&REQUEST=GetCapabilities';
+    var OCEAN = [
+      ['GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies', 'Sea temperature anomaly (El Niño)', 7, 1],
+      ['GHRSST_L4_MUR_Sea_Surface_Temperature', 'Sea temperature', 7, 1],
+      ['VIIRS_NOAA20_Chlorophyll_a', 'Chlorophyll-a (phytoplankton) · VIIRS NOAA-20', 7, 1],
+      ['VIIRS_NOAA21_Chlorophyll_a', 'Chlorophyll-a · VIIRS NOAA-21', 7, 1],
+      ['S3A_OLCI_Chlorophyll_a', 'Chlorophyll-a · Sentinel-3A', 7, 2],
+      ['OCI_PACE_Chlorophyll_a', 'Chlorophyll-a · PACE', 7, 1],
+      ['SMAP_L3_Sea_Surface_Salinity_CAP_8Day_RunningMean', 'Sea surface salinity · SMAP', 6, 4],
+      ['IMERG_Precipitation_Rate', 'Rainfall · GPM IMERG', 6, 1],
+      ['VIIRS_NOAA20_Photosynthetically_Available_Radiation', 'Sunlight for photosynthesis (PAR)', 7, 1]
+    ];
+    var ocLayer = null;
+    var head = document.querySelector('.env-float-head');
+    var ocBox = document.createElement('div'); ocBox.className = 'env-ocean';
+    ocBox.innerHTML = '<label class="env-lbl" for="env-ocean">' + esc(t('Ocean layer on the map (NASA)')) + '</label>' +
+      '<select id="env-ocean"><option value="">' + esc(t('None')) + '</option>' + OCEAN.map(function (o, i) { return '<option value="' + i + '">' + esc(t(o[1])) + '</option>'; }).join('') + '</select>' +
+      '<details class="env-services"><summary>' + esc(t('Services for ArcGIS and other viewers')) + '</summary>' +
+      '<p>' + esc(t('Add this WMTS service in ArcGIS (Add layer › From the web › WMTS) and choose the layer by its name:')) + '</p>' +
+      '<div class="svc-url"><code>' + esc(WMTS) + '</code><button type="button" class="svc-copy" data-copy="' + esc(WMTS) + '">' + esc(t('Copy')) + '</button></div>' +
+      '<ul>' + OCEAN.map(function (o) { return '<li><b>' + esc(t(o[1])) + '</b><code>' + esc(o[0]) + '</code><button type="button" class="svc-copy" data-copy="' + esc(o[0]) + '">' + esc(t('Copy')) + '</button></li>'; }).join('') + '</ul>' +
+      '<p class="src-line"><b>' + esc(t('Source:')) + '</b> NASA Global Imagery Browse Services (GIBS), NASA EOSDIS.</p></details>';
+    head.appendChild(ocBox);
+    $('env-ocean').addEventListener('change', function () {
+      if (ocLayer) { map.removeLayer(ocLayer); ocLayer = null; }
+      var o = OCEAN[+this.value]; if (!o) return;
+      var d = new Date(Date.now() - o[3] * 864e5).toISOString().slice(0, 10);
+      ocLayer = L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/' + o[0] + '/default/' + d + '/GoogleMapsCompatible_Level' + o[2] + '/{z}/{y}/{x}.png',
+        { maxNativeZoom: o[2], maxZoom: 13, opacity: .85, attribution: 'NASA GIBS' }).addTo(map);
+      if (map.getZoom() > 6) map.setZoom(5);
+    });
+    ocBox.addEventListener('click', function (e) {
+      var b = e.target.closest('.svc-copy'); if (!b) return;
+      var v = b.getAttribute('data-copy');
+      (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () {
+        if (window.gdToast) window.gdToast(t('Copied'));
+      }, function () { window.prompt(t('Copy this link'), v); });
+    });
     marker = L.circleMarker([state.lat, state.lon], { radius: 11, weight: 3, color: '#ffffff', fillColor: '#b6e34f', fillOpacity: .35, interactive: false }).addTo(map);
     map.on('click', function (e) { setPoint(+e.latlng.lat.toFixed(4), +e.latlng.lng.toFixed(4), null); });
     map.once('focus', function () { map.scrollWheelZoom.enable(); });
@@ -408,25 +488,9 @@
     list.addEventListener('mousedown', function (e) { var li = e.target.closest('li[role="option"]'); if (li) { e.preventDefault(); choose(found[+li.id.split('-')[1]]); } });
     inp.addEventListener('blur', function () { setTimeout(closeList, 150); });
 
-    var tabs = [].slice.call(document.querySelectorAll('.env-tabs [role="tab"]'));
-    function pick(b, focus) {
-      tabs.forEach(function (x) { var on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
-      if (focus) b.focus();
-      state.tab = b.dataset.tab; show();
-      try { history.replaceState(null, '', '#' + state.tab); } catch (e) {}
-    }
-    tabs.forEach(function (b, i) {
-      b.addEventListener('click', function () { pick(b); });
-      b.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') { e.preventDefault(); pick(tabs[(i + 1) % tabs.length], true); }
-        else if (e.key === 'ArrowLeft') { e.preventDefault(); pick(tabs[(i - 1 + tabs.length) % tabs.length], true); }
-      });
-    });
-    $('panel-env').addEventListener('click', function (e) { if (e.target.closest('.env-retry')) { delete cache[key(state.tab)]; show(); } });
-
-    var h = (location.hash || '').slice(1), start = tabs.find(function (b) { return b.dataset.tab === h; });
-    if (start) tabs.forEach(function (x) { var on = x === start; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
-    if (start) state.tab = h;
+    buildBoxes();
+    $('comp-detail').addEventListener('click', function (e) { if (e.target.closest('.env-retry')) { delete cache[key(state.tab)]; show(); } });
+    var h = (location.hash || '').slice(1); if (TABS.indexOf(h) > -1) state.tab = h;
     var Q = new URLSearchParams(location.search), qlat = parseFloat(Q.get('lat')), qlon = parseFloat(Q.get('lon'));
     if (!isNaN(qlat) && !isNaN(qlon)) {
       state.lat = qlat; state.lon = qlon; state.placeId = null; state.label = Q.get('name') || ''; state.sub = Q.get('sub') || '';

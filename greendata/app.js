@@ -222,7 +222,7 @@
   // ---------------------------------------------------------------- satellite layers (NASA GIBS)
   var GIBS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/';
   var GROUPS = [
-    { name: 'Ocean', layers: ['sst_anom', 'sst', 'chl'] },
+    { name: 'Ocean', layers: ['sst_anom', 'sst', 'chl', 'chl_pace', 'chl_olci', 'sss', 'par'] },
     { name: 'Water', layers: ['rain', 'soil', 'snow'] },
     { name: 'Land', layers: ['true', 'ndvi', 'lst'] },
     { name: 'Air & fire', layers: ['aod', 'fire'] }
@@ -240,6 +240,22 @@
       legend: 'VIIRS_Chlorophyll_H.svg',
       info: '<b>Phytoplankton, the base of the anchovy food web.</b> Peru\'s upwelling system is one of the most productive on Earth. Clouds leave gaps.',
       meta: 'VIIRS NOAA-20 · NASA Ocean Biology · ~750 m · daily' },
+    chl_pace: { label: 'Chlorophyll · PACE (newest satellite)', id: 'OCI_PACE_Chlorophyll_a', z: 7, ext: 'png', lag: 1,
+      legend: 'MODIS_Chlorophyll_H.svg',
+      info: '<b>Phytoplankton seen by PACE, NASA\'s newest ocean-colour satellite.</b> Use it with the other chlorophyll layers to fill gaps left by clouds.',
+      meta: 'OCI PACE · NASA · daily' },
+    chl_olci: { label: 'Chlorophyll · Sentinel-3', id: 'S3A_OLCI_Chlorophyll_a', z: 7, ext: 'png', lag: 2,
+      legend: 'VIIRS_Chlorophyll_H.svg',
+      info: '<b>Phytoplankton seen by the European Sentinel-3A satellite.</b> During El Niño, warm water usually brings fewer nutrients and less phytoplankton off Peru.',
+      meta: 'OLCI Sentinel-3A · Copernicus / NASA GIBS · daily' },
+    sss: { label: 'Sea surface salinity', id: 'SMAP_L3_Sea_Surface_Salinity_CAP_8Day_RunningMean', z: 6, ext: 'png', lag: 4,
+      legend: 'SMAP_Sea_Surface_Salinity_H.svg',
+      info: '<b>How salty the sea surface is.</b> Heavy El Niño rains bring fresh river water to the coast and can lower salinity.',
+      meta: 'SMAP L3 CAP · NASA JPL · ~40 km · 8-day running mean' },
+    par: { label: 'Sunlight for photosynthesis (PAR)', id: 'VIIRS_NOAA20_Photosynthetically_Available_Radiation', z: 7, ext: 'png', lag: 1,
+      legend: 'VIIRS_Photosynthetically_Available_Radiation_H.svg',
+      info: '<b>The sunlight that reaches the sea surface and that phytoplankton can use.</b> It helps read the chlorophyll layers.',
+      meta: 'VIIRS NOAA-20 · NASA Ocean Biology · daily' },
     rain: { label: 'Rainfall (GPM IMERG)', id: 'IMERG_Precipitation_Rate', z: 6, ext: 'png', lag: 2,
       legend: 'GPM_Precipitation_Rate_H.svg',
       info: '<b>Rainfall estimated by the GPM satellite constellation.</b> Useful to track heavy rain on the northern coast and in the Andes.',
@@ -274,7 +290,7 @@
   // plain words for the two ends of each colour scale
   var SCALE_WORDS = {
     sst_anom: ['Colder than normal', 'Warmer than normal'], sst: ['Cold water', 'Warm water'], chl: ['Little plankton', 'A lot of plankton'],
-    rain: ['Light rain', 'Heavy rain'], soil: ['Dry soil', 'Wet soil'], snow: ['No snow', 'Full snow cover'],
+    rain: ['Light rain', 'Heavy rain'], chl_pace: ['Little plankton', 'A lot of plankton'], chl_olci: ['Little plankton', 'A lot of plankton'], sss: ['Fresher water', 'Saltier water'], par: ['Little sunlight', 'A lot of sunlight'], soil: ['Dry soil', 'Wet soil'], snow: ['No snow', 'Full snow cover'],
     ndvi: ['Little or no vegetation', 'Dense, healthy vegetation'], lst: ['Cool ground', 'Hot ground'], aod: ['Clean air', 'Thick smoke or dust']
   };
   var MAX_BACK = 60;
@@ -320,12 +336,13 @@
     map.createPane('satNow').style.zIndex = 250;
     cmpPane = map.createPane('satCmp'); cmpPane.style.zIndex = 260;
     map.createPane('labels').style.zIndex = 420; map.getPane('labels').style.pointerEvents = 'none';
-    var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
-    var baseLayer = L.tileLayer(ESRI + 'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 12, maxNativeZoom: 16, attribution: 'Base: Esri, HERE, Garmin, © OpenStreetMap'
+    var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+    // satellite image as the base map (the other bases stay in the map's layer button)
+    var baseLayer = L.tileLayer(ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 12, maxNativeZoom: 16, attribution: 'Base: Esri, Maxar, Earthstar Geographics'
     }).addTo(map);
-    if (window.gdMapTools) window.gdMapTools(map, { home: [[-30, -84], [7, -67]], base: baseLayer, position: window.innerWidth > 980 ? 'bottomleft' : 'topright' });
-    labelsLayer = L.tileLayer(ESRI + 'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 12, pane: 'labels' }).addTo(map);
+    labelsLayer = L.tileLayer(ESRI + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 12, pane: 'labels' }).addTo(map);
+    if (window.gdMapTools) window.gdMapTools(map, { home: [[-30, -84], [7, -67]], base: baseLayer, labels: labelsLayer, baseKey: 'sat', position: window.innerWidth > 980 ? 'bottomleft' : 'topright' });
     fetchJSON('data/peru.geojson').then(function (g) {
       L.geoJSON(g, { interactive: false, style: { color: '#ffffff', weight: 1.4, opacity: .85, fill: false } }).addTo(map);
     }).catch(function () {});
@@ -337,6 +354,7 @@
       CHL: 'In central Chile, El Niño tends to bring wetter winters.'
     };
     fetchJSON('data/nino_neighbours.geojson').then(function (g) {
+      if ($('fig-co')) $('fig-co').textContent = 1 + g.features.length; // Peru + neighbours drawn on the map
       L.geoJSON(g, {
         style: { color: '#d7f36b', weight: 1.2, opacity: .75, dashArray: '4 3', fill: true, fillOpacity: 0 },
         onEachFeature: function (f, layer) {
@@ -800,7 +818,7 @@
   // the full air & weather view lives on the environmental data page
   function openAir(i) {
     var c = CITIES[i], u = 'environment/?lat=' + c.lat + '&lon=' + c.lon + '&name=' + encodeURIComponent(c.name) + '&sub=' + encodeURIComponent(c.region);
-    if (window.GD_LANG && window.GD_LANG !== 'en') u += '&lang=' + window.GD_LANG;
+    if (window.GD_LANG && window.GD_LANG !== 'es') u += '&lang=' + window.GD_LANG;
     location.href = u + '#air';
   }
   function selectCity(i, scroll) {
@@ -1013,6 +1031,41 @@
 
 
   // ---------------------------------------------------------------- live ticker + count-up (only real, loaded values)
+
+  // ---------------------------------------------------------------- El Niño emergencies (GDACS + ReliefWeb, saved by GitHub Actions)
+  var EM_ICON = { flood: '💧', 'Flood': '💧', 'Flash Flood': '💧', drought: '☀', 'Drought': '☀', 'Land Slide': '⛰', 'Mud Slide': '⛰', cyclone: '🌀', 'Tropical Cyclone': '🌀', 'Severe Local Storm': '⛈' };
+  var EM_COLOR = { red: '#ff3b3b', orange: '#ff9f1a', green: '#4fd36b', alert: '#ff9f1a', ongoing: '#ff3b3b' };
+  var EM_TYPE = { flood: 'Flood', drought: 'Drought', cyclone: 'Tropical cyclone', 'Flash Flood': 'Flood', 'Land Slide': 'Landslide', 'Mud Slide': 'Landslide', 'Severe Local Storm': 'Severe storm' };
+  function emCountry(c) { return (c || '').split(',').map(function (x) { return t(x.trim()); }).join(', '); }
+  function loadEmergencies() {
+    fetchJSON('data/emergencies.json?h=' + Math.floor(Date.now() / 3600e3)).then(function (d) {
+      var ev = (d.events || []);
+      live.emerg = ev.length; updateTicker();
+      if ($('fig-em')) $('fig-em').textContent = ev.length;
+      var layer = L.layerGroup();
+      ev.forEach(function (e) {
+        if (e.lat == null || e.lon == null) return;
+        var col = EM_COLOR[(e.level || '').toLowerCase()] || '#ff9f1a';
+        var icon = L.divIcon({ className: 'em-mk', html: '<span style="--c:' + col + '">' + (EM_ICON[e.type] || '!') + '</span>', iconSize: [30, 30], iconAnchor: [15, 15] });
+        L.marker([e.lat, e.lon], { icon: icon, keyboard: false }).bindPopup(
+          '<b>' + esc(t(EM_TYPE[e.type] || e.type)) + '</b><br>' + esc(emCountry(e.country)) +
+          (e.from ? '<br>' + esc(t('Since {0}', dLong(e.from))) : '') +
+          '<br><small>' + esc(t('Source:')) + ' ' + esc(e.source) + (e.url ? ' · <a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(t('report')) + '</a>' : '') + '</small>',
+          { className: 'gd-pop' }).addTo(layer);
+      });
+      layer.addTo(map);
+      var box = $('emergencies');
+      if (!box) return;
+      box.hidden = false;
+      $('em-count').textContent = ev.length;
+      $('em-updated').textContent = t('Updated: {0}', dLong(d.updated.slice(0, 10)));
+      $('em-list').innerHTML = ev.length ? ev.slice(0, 12).map(function (e) {
+        var col = EM_COLOR[(e.level || '').toLowerCase()] || '#ff9f1a';
+        return '<li><span class="em-ico" style="--c:' + col + '">' + (EM_ICON[e.type] || '!') + '</span><span class="em-t"><b>' + esc(t(EM_TYPE[e.type] || e.type)) + ' · ' + esc(emCountry(e.country)) + '</b><small>' + (e.from ? esc(t('Since {0}', dLong(e.from))) : '') + ' · ' + esc(e.source) + '</small></span>' +
+          (e.url ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener" aria-label="' + esc(t('report')) + '">↗</a>' : '') + '</li>';
+      }).join('') : '<li class="em-none">' + esc(t('No active El Niño-related emergencies are listed right now.')) + '</li>';
+    }).catch(function () {});
+  }
   var live = {};
   function countKpis() {
     if (!window.gdCount) return;
@@ -1025,6 +1078,7 @@
     if (live.river) items.push([t('{0} River', t(live.river[0])), t('{0} m³/s today', live.river[1])]);
     if (live.air) items.push([t('Air quality'), t('{0} cities above the WHO PM2.5 guideline', live.air)]);
     if (live.proj) items.push([t('{0} by the 2040s', live.proj[0]), t('{0} °C warmer (CMIP6)', signed(live.proj[1], 1))]);
+    if (live.emerg != null) items.unshift([t('El Niño emergencies'), t('{0} active in the region', live.emerg)]);
     if (!items.length) return;
     var one = items.map(function (it) { return '<span class="tk-item"><b>' + esc(it[0]) + '</b> ' + esc(it[1]) + '</span>'; }).join('<span class="tk-dot" aria-hidden="true">●</span>');
     $('ticker-track').innerHTML = '<span class="tk-live"><i aria-hidden="true"></i>' + t('LIVE') + '</span>' + one +
@@ -1033,14 +1087,16 @@
   }
 
   // ---------------------------------------------------------------- proof strip
+  // closing figures: every number is counted by the page itself
   function renderProof() {
-    var sats = 'GHRSST · GPM · MODIS · VIIRS · SMAP';
-    $('proof').innerHTML =
-      '<div><b>' + Object.keys(LAYERS).length + '</b><span>' + t('daily satellite layers') + '</span></div>' +
-      '<div><b>' + (CITIES.length + RIVERS.length) + '</b><span>' + t('cities and rivers monitored') + '</span></div>' +
-      '<div><b>' + (new Date().getUTCFullYear() - 1981) + '</b><span>' + t('years of El Niño data') + '</span></div>' +
-      '<div><b>0</b><span>' + t('backend servers: static site on open data') + '</span></div>' +
-      '<div style="flex-basis:100%"><span>' + t('Satellites and models: {0} · Copernicus CAMS and GloFAS · NOAA CPC', sats) + '</span></div>';
+    var box = $('figures'); if (!box) return;
+    function fig(v, label, id) { return '<div class="fig"><b' + (id ? ' id="' + id + '"' : '') + '>' + v + '</b><span>' + esc(t(label)) + '</span></div>'; }
+    box.innerHTML =
+      fig(Object.keys(LAYERS).length, 'satellite layers on the map') +
+      fig(new Date().getUTCFullYear() - 1981, 'years of El Niño data') +
+      fig(CITIES.length + RIVERS.length, 'cities and rivers monitored') +
+      fig(live.emerg != null ? live.emerg : '–', 'active El Niño emergencies', 'fig-em') +
+      fig('–', 'countries followed for El Niño', 'fig-co');
   }
 
   // ---------------------------------------------------------------- init
@@ -1067,9 +1123,9 @@
   document.querySelectorAll('a[data-layer]').forEach(function (el) {
     el.addEventListener('click', function () { setLayer(el.getAttribute('data-layer')); });
   });
-  cityMarkers.addTo(map); riverMarkers.addTo(map);
-  paintCityMarkers(); paintRiverMarkers();
-  $('ov-cities').addEventListener('change', function (e) { e.target.checked ? cityMarkers.addTo(map) : map.removeLayer(cityMarkers); });
+  // air quality has its own map on the environmental data page
+  riverMarkers.addTo(map);
+  paintRiverMarkers();
   $('ov-rivers').addEventListener('change', function (e) { e.target.checked ? riverMarkers.addTo(map) : map.removeLayer(riverMarkers); });
   renderProof();
 
@@ -1084,6 +1140,7 @@
     state: function () { return { layer: sat.key, days: sat.back, compare: sat.compare, city: CITIES[city.idx].name, river: RIVERS[riverIdx].name }; }
   };
   loadEnso();
+  loadEmergencies();
   loadRivers();
   loadCities();
   loadProj();

@@ -19,7 +19,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fold(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
   function withLang(url) {
-    if (LANG === 'en') return url;
+    if (LANG === 'es') return url;
     var h = url.split('#'), q = h[0].indexOf('?') > -1 ? '&' : '?';
     return h[0] + q + 'lang=' + LANG + (h[1] != null ? '#' + h[1] : '');
   }
@@ -62,7 +62,7 @@
   // ------------------------------------------------------------------ share this view
   function viewUrl() {
     var u = new URL(BASE + 'index.html', location.href), s = window.gdApp && window.gdApp.state();
-    if (LANG !== 'en') u.searchParams.set('lang', LANG);
+    if (LANG !== 'es') u.searchParams.set('lang', LANG);
     if (s) {
       u.searchParams.set('layer', s.layer);
       if (s.days) u.searchParams.set('days', s.days);
@@ -136,7 +136,7 @@
       if (k === LANG) return;
       add(t('Language'), 'lang', LN[k], k.toUpperCase(), function () {
         try { localStorage.setItem('gd-lang', k); } catch (e) {}
-        var u = new URL(location.href); if (k === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', k); location.href = u.toString();
+        var u = new URL(location.href); if (k === 'es') u.searchParams.delete('lang'); else u.searchParams.set('lang', k); location.href = u.toString();
       }, 'language idioma ' + k);
     });
     return out;
@@ -432,6 +432,18 @@
       ['https://www.tiktok.com/@hendy.greendata', 'TikTok', '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>']
     ];
     var brand = foot.querySelector('.brand'); if (brand) brand.hidden = true;
+    // three columns: explore · data & sources · contact & collaborations
+    var B = document.body.getAttribute('data-base') || '';
+    var src = foot.querySelector('.sources');
+    var cols = el('div', 'foot-cols');
+    function lk(h, txt) { return '<li><a href="' + h + '">' + esc(t(txt)) + '</a></li>'; }
+    cols.innerHTML = '<div class="fc"><p class="fc-h">' + esc(t('Explore')) + '</p><ul>' +
+        lk(B + '#satellite', 'Satellite observatory') + lk(B + 'environment/', 'Environmental data') + lk(B + 'research/', 'Scientific research') + lk(B + '#about', 'About me') + '</ul></div>' +
+      '<div class="fc fc-src"><p class="fc-h">' + esc(t('Data & sources')) + '</p></div>' +
+      '<div class="fc"><p class="fc-h">' + esc(t('Contact & collaborations')) + '</p><ul>' +
+        lk(B + '#contact', 'Collaborate on research') + lk(B + '#contact', 'Contact') + '</ul></div>';
+    wrap.insertBefore(cols, wrap.firstChild);
+    if (src) cols.querySelector('.fc-src').appendChild(src);
     var fine = foot.querySelector('.fine');
     var big = el('div', 'foot-giant');
     big.innerHTML = '<svg viewBox="0 0 1000 118" role="img" aria-label="Hendy in Green Data"><text x="2" y="104" textLength="996" lengthAdjust="spacingAndGlyphs">HENDY<tspan class="in" dx="10">in</tspan><tspan class="g" dx="10">GREEN</tspan><tspan dx="12">DATA</tspan></text></svg>';
@@ -576,7 +588,7 @@
     var chev = '<svg class="tm-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
     var MENU = [
       { label: 'My topics', go: '#expertise', items: [['#xp-climate', 'Climate Risk'], ['#xp-geo', 'Geospatial Analysis'], ['#xp-rs', 'Remote Sensing'], ['#xp-ews', 'Early Warning'], ['#xp-air', 'Air Quality'], ['#xp-fire', 'Wildfire']] },
-      { label: 'Observatory', go: '#satellite', items: [['#satellite', 'Satellite map'], ['#nino', 'Ocean & climate'], ['#rivers', 'Rivers'], ['#projections', 'Climate projections'], ['environment/#air', 'Air & weather']] },
+      { label: 'Satellite observatory', go: '#satellite', items: [['#satellite', 'Satellite map'], ['#nino', 'Ocean & climate'], ['#rivers', 'Rivers'], ['#projections', 'Climate projections'], ['environment/#air', 'Air & weather']] },
       { label: 'Scientific research', go: 'research/', items: [['research/', 'Scientific research'], ['research/quiulacocha/', 'Quiulacocha case study']] },
       { label: 'Environmental data', go: 'environment/', items: [] },
       { label: 'About', href: '#about' }
@@ -734,7 +746,7 @@
     var home = isHome ? '' : BASE + 'index.html';
     function href(h) { return h.charAt(0) === '#' ? (isHome ? h : withLang(home + h)) : withLang(BASE + h); }
     var G = [
-      ['#satellite', 'Live observatory', 'Satellite maps of the ocean, rain, vegetation and fires, with El Niño, rivers and climate to 2050.'],
+      ['#satellite', 'Live satellite observatory', 'Satellite maps of the ocean, rain, vegetation and fires, with El Niño, rivers and climate to 2050.'],
       ['#expertise', 'My topics', 'The environmental topics I am passionate about, each with a live example.'],
       ['research/', 'Scientific research', 'My studies, explained in plain language. Papers and apps will be shared soon.'],
       ['environment/', 'Environmental data', 'Biodiversity, soil, air and water for any place in the world, from open data.'],

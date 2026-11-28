@@ -1,7 +1,7 @@
-# Research results · how to fill `thesis_results.json`
+# Research results · how to fill `study_results.json`
 
 The **Quiulacocha research** section of the page reads **every number** from
-`greendata/data/thesis_results.json`. Nothing is hard-coded in the page.
+`greendata/data/study_results.json`. Nothing is hard-coded in the page.
 
 - While a block has no data, it stays hidden.
 - While **no result block** has data, the section shows
@@ -96,7 +96,7 @@ Leave any factor you didn't vary or record as `null`; it won't be shown.
 
 ## Demo mode
 
-`thesis_demo.json` holds **invented numbers** used only to preview the layout.
+`study_demo.json` holds **invented numbers** used only to preview the layout.
 It loads only when the page URL ends in `?demo=1`, and the section then shows a
 red **"DEMO DATA — NOT REAL RESULTS"** banner. The normal page always reads
-`thesis_results.json`. Never copy demo values into your results.
+`study_results.json`. Never copy demo values into your results.
