@@ -1753,3 +1753,31 @@ button.f-row:focus-visible { outline: 2px solid #1f7a45; outline-offset: -2px; }
 @media (max-width: 860px) {
   .env-split .env-map-col { position: relative; top: 0; height: 52vh; min-height: 300px; }
 }
+
+/* ===== Fact sheet in the page's own dark green (no white paper) ===== */
+.comp-grid { background: #0f3324; color: #e8f1ea; box-shadow: none; border: 1px solid var(--hud-line); border-radius: 12px 12px 0 0; }
+.f-top { border-bottom: 1px solid rgba(182,227,79,.45); }
+.f-top b { color: #fff; }
+.f-top span, .f-ref, .f-val small, .f-foot { color: #9fb5a6; }
+.f-hd { background: rgba(0,0,0,.18); color: #9fb5a6; }
+.f-row { border-bottom: 1px solid var(--hud-line); }
+.f-comp { color: #fff; }
+.f-ind { color: #c9d6cf; }
+.f-val { color: var(--lime); }
+.f-val .skeleton { background: rgba(255,255,255,.08); }
+.f-st { color: #e8f1ea; }
+.f-st .st-ok { background: #4fd36b; } .f-st .st-warn { background: #ffb347; } .f-st .st-bad { background: #ff6b5e; } .f-st .st-info { background: #6fb2ff; } .f-st .st-na { background: #6d8075; }
+button.f-row:hover { background: rgba(255,255,255,.04); }
+button.f-row[aria-selected="true"] { background: rgba(182,227,79,.09); box-shadow: inset 4px 0 0 var(--lime); }
+.f-go { color: var(--lime); }
+.comp-detail { --ink: #e8f1ea; --ink-2: #c9d6cf; --muted: #9fb5a6; --lime: #b6e34f; --series-1: #b6e34f; --ref: rgba(255,255,255,.35); --hud-line: rgba(255,255,255,.1);
+  background: #0f3324; color: #e8f1ea; border: 1px solid var(--hud-line); border-top: 1px dashed rgba(182,227,79,.35); border-radius: 0 0 12px 12px; box-shadow: none; }
+.comp-dh { color: var(--lime); border-bottom: 1px solid rgba(182,227,79,.45); }
+.comp-detail .env-kpis { border-bottom-color: var(--hud-line); }
+.comp-detail .env-kpi + .env-kpi { border-left-color: var(--hud-line); }
+.comp-detail .env-kpi .v { color: #fff; }
+.comp-detail .env-h3 { color: #c9d6cf; }
+.comp-detail .eb-bar { background: rgba(255,255,255,.08); } .comp-detail .eb-bar i { background: var(--lime); }
+.comp-detail .sp-grid > * { background: rgba(255,255,255,.04); border-color: var(--hud-line); }
+.comp-detail a { color: var(--lime); }
+.env-split .env-float { background: #0f3324; border-radius: 12px; }
