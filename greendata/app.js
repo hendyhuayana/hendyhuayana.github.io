@@ -338,10 +338,11 @@
     map.createPane('labels').style.zIndex = 420; map.getPane('labels').style.pointerEvents = 'none';
     var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
     // satellite image as the base map (the other bases stay in the map's layer button)
+    // sharp on every screen: each tile is fetched one zoom level deeper and drawn at half size
     var baseLayer = L.tileLayer(ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 12, maxNativeZoom: 16, attribution: 'Base: Esri, Maxar, Earthstar Geographics'
+      maxZoom: 12, maxNativeZoom: 17, tileSize: 128, zoomOffset: 1, attribution: 'Base: Esri, Maxar, Earthstar Geographics'
     }).addTo(map);
-    labelsLayer = L.tileLayer(ESRI + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 12, pane: 'labels' }).addTo(map);
+    labelsLayer = L.tileLayer(ESRI + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 12, pane: 'labels', detectRetina: true }).addTo(map);
     if (window.gdMapTools) window.gdMapTools(map, { home: [[-30, -84], [7, -67]], base: baseLayer, labels: labelsLayer, baseKey: 'sat', position: window.innerWidth > 980 ? 'bottomleft' : 'topright' });
     fetchJSON('data/peru.geojson').then(function (g) {
       L.geoJSON(g, { interactive: false, style: { color: '#ffffff', weight: 1.4, opacity: .85, fill: false } }).addTo(map);
