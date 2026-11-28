@@ -1,5 +1,5 @@
 /* Hendy in Green Data · languages
- * English is the base. Other languages load i18n/keys.js (English keys) + i18n/<lang>.js (translations, same order).
+ * English is the base text; first visit uses the browser's language (Spanish if unknown). Other languages load i18n/keys.js (English keys) + i18n/<lang>.js (translations, same order).
  * Choose with ?lang=xx or the selector in the top bar; the choice is remembered in this browser.
  */
 (function () {
@@ -15,7 +15,13 @@
     try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
     if (q && LANGS[q]) { try { localStorage.setItem('gd-lang', q); } catch (e) {} return q; }
     try { var s = localStorage.getItem('gd-lang'); if (s && LANGS[s]) return s; } catch (e) {}
-    return 'es'; // Spanish by default
+    // first visit: the browser's language (Spanish speakers get Spanish, visitors from abroad get their language or English)
+    try {
+      var nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+      for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (LANGS[c]) return c; }
+      if (nav[0]) return 'en';
+    } catch (e) {}
+    return 'es';
   }
   var lang = pick();
   window.GD_LANG = lang;
