@@ -1466,3 +1466,8 @@ section.env { min-height: 0 !important; padding-bottom: 22px; }
 .svc-url { display: flex; gap: 8px; align-items: center; padding: 8px 9px; border-radius: 10px; background: rgba(0,0,0,.25); margin-bottom: 8px; }
 .svc-copy { flex: none; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(182,227,79,.5); background: none; color: var(--lime); font: 700 .72rem var(--font); cursor: pointer; }
 .svc-copy:hover { background: rgba(182,227,79,.12); }
+/* official El Niño sources under "Who issues official alerts?" */
+.explain .off-src { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); text-align: left; }
+.explain .off-src b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.explain .off-src a { font-weight: 600; color: var(--lime); text-decoration: none; }
+.explain .off-src a:hover, .explain .off-src a:focus-visible { text-decoration: underline; }
