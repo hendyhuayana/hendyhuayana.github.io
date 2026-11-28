@@ -1036,7 +1036,7 @@
   // ---------------------------------------------------------------- El Niño emergencies (GDACS + ReliefWeb, saved by GitHub Actions)
   // hazard glyphs (SVG, no emoji): drop = flood, sun = drought, slope = landslide, swirl = cyclone, bolt = storm
   var EM_SVG = {
-    flood: '<path d="M12 3.5s6 6.6 6 10.7a6 6 0 1 1-12 0c0-4.1 6-10.7 6-10.7z"/>',
+    flood: '<path d="M4.5 11L12 4.5 19.5 11M7 9.5V14h10V9.5" fill="none"/><path d="M2.5 17.5c1.6 0 1.6-1.3 3.2-1.3s1.6 1.3 3.2 1.3 1.6-1.3 3.1-1.3 1.6 1.3 3.2 1.3 1.6-1.3 3.2-1.3 1.6 1.3 3.1 1.3M2.5 21c1.6 0 1.6-1.3 3.2-1.3s1.6 1.3 3.2 1.3 1.6-1.3 3.1-1.3 1.6 1.3 3.2 1.3 1.6-1.3 3.2-1.3 1.6 1.3 3.1 1.3" fill="none"/>',
     drought: '<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
     slide: '<path d="M3 19h18L14 7l-3 5-2-2z"/>',
     cyclone: '<path d="M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M19 7c-2-2.5-6-3.5-9-2M5 17c2 2.5 6 3.5 9 2"/>',
@@ -1044,7 +1044,7 @@
   };
   var EM_KIND = { flood: 'flood', 'Flood': 'flood', 'Flash Flood': 'flood', drought: 'drought', 'Drought': 'drought', 'Land Slide': 'slide', 'Mud Slide': 'slide', cyclone: 'cyclone', 'Tropical Cyclone': 'cyclone', 'Severe Local Storm': 'storm' };
   var EM_TINT = { flood: '#2d7ff9', drought: '#e0861b', slide: '#a8693a', cyclone: '#7b61ff', storm: '#5b6cff' };
-  function emGlyph(type) { var k = EM_KIND[type] || 'storm'; return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="' + (k === 'flood' || k === 'storm' || k === 'slide' ? '#fff' : 'none') + '" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + EM_SVG[k] + '</svg>'; }
+  function emGlyph(type) { var k = EM_KIND[type] || 'storm'; return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="' + (k === 'storm' || k === 'slide' ? '#fff' : 'none') + '" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + EM_SVG[k] + '</svg>'; }
   function emTint(type) { return EM_TINT[EM_KIND[type] || 'storm']; }
   var EM_ICON = {};
   var EM_COLOR = { red: '#ff3b3b', orange: '#ff9f1a', green: '#4fd36b', alert: '#ff9f1a', ongoing: '#ff3b3b' };

@@ -1670,3 +1670,4 @@ html[lang="es"] .open-to { display: none; }
 .river-mk { filter: drop-shadow(0 1px 3px rgba(0,0,0,.5)); }
 @media (prefers-reduced-motion: reduce) { .em-mk span { animation: none !important; } }
 .dm-type { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--t); } .dm-type svg { width: 12px; height: 12px; }
+.em-mk span svg { width: 16px; height: 16px; } .em-ico svg { width: 17px; height: 17px; } .dm-type svg { width: 14px; height: 14px; }
