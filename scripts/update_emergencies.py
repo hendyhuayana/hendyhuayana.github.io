@@ -22,11 +22,18 @@ BOX = (-56.0, -92.0, 13.0, -60.0)  # south, west, north, east
 RW_TYPES = {"Flood", "Flash Flood", "Land Slide", "Mud Slide", "Drought", "Severe Local Storm", "Cold Wave", "Tropical Cyclone", "Storm Surge"}
 
 
-def get(url, data=None):
-    req = urllib.request.Request(url, data=data, headers={"User-Agent": "greendata-emergencies", "Accept": "application/json",
-                                                          **({"Content-Type": "application/json"} if data else {})})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode("utf-8"))
+def get(url, data=None, tries=3):
+    import time
+    for k in range(tries):
+        try:
+            req = urllib.request.Request(url, data=data, headers={"User-Agent": "greendata-emergencies", "Accept": "application/json",
+                                                                  **({"Content-Type": "application/json"} if data else {})})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception:
+            if k == tries - 1:
+                raise
+            time.sleep(20 * (k + 1))
 
 
 def in_box(lat, lon):
@@ -97,12 +104,17 @@ def reliefweb():
 
 
 def main():
+    old = json.loads(OUT.read_text()) if OUT.exists() else {"events": []}
     data = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "events": [], "errors": []}
-    for name, fn in (("GDACS", gdacs), ("ReliefWeb", reliefweb)):
+    # GDACS is the main source; ReliefWeb's API now needs an approved app name, so it is left out
+    for name, fn in (("GDACS", gdacs),):
         try:
             data["events"] += fn()
-        except Exception as e:  # keep going with the other source
+        except Exception as e:
+            # a failed download must not wipe the map: keep the last good list from this source
             data["errors"].append(f"{name}: {e}")
+            data["events"] += [ev for ev in old.get("events", []) if ev.get("source") == name]
+            data["updated"] = old.get("updated", data["updated"])
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(len(data["events"]), "events", data["errors"])
 
