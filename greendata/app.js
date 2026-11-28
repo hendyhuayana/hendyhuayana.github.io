@@ -1013,6 +1013,40 @@
 
 
   // ---------------------------------------------------------------- live ticker + count-up (only real, loaded values)
+
+  // ---------------------------------------------------------------- El Niño emergencies (GDACS + ReliefWeb, saved by GitHub Actions)
+  var EM_ICON = { flood: '💧', 'Flood': '💧', 'Flash Flood': '💧', drought: '☀', 'Drought': '☀', 'Land Slide': '⛰', 'Mud Slide': '⛰', cyclone: '🌀', 'Tropical Cyclone': '🌀', 'Severe Local Storm': '⛈' };
+  var EM_COLOR = { red: '#ff3b3b', orange: '#ff9f1a', green: '#4fd36b', alert: '#ff9f1a', ongoing: '#ff3b3b' };
+  var EM_TYPE = { flood: 'Flood', drought: 'Drought', cyclone: 'Tropical cyclone', 'Flash Flood': 'Flood', 'Land Slide': 'Landslide', 'Mud Slide': 'Landslide', 'Severe Local Storm': 'Severe storm' };
+  function emCountry(c) { return (c || '').split(',').map(function (x) { return t(x.trim()); }).join(', '); }
+  function loadEmergencies() {
+    fetchJSON('data/emergencies.json?h=' + Math.floor(Date.now() / 3600e3)).then(function (d) {
+      var ev = (d.events || []);
+      live.emerg = ev.length; updateTicker();
+      var layer = L.layerGroup();
+      ev.forEach(function (e) {
+        if (e.lat == null || e.lon == null) return;
+        var col = EM_COLOR[(e.level || '').toLowerCase()] || '#ff9f1a';
+        var icon = L.divIcon({ className: 'em-mk', html: '<span style="--c:' + col + '">' + (EM_ICON[e.type] || '!') + '</span>', iconSize: [30, 30], iconAnchor: [15, 15] });
+        L.marker([e.lat, e.lon], { icon: icon, keyboard: false }).bindPopup(
+          '<b>' + esc(t(EM_TYPE[e.type] || e.type)) + '</b><br>' + esc(emCountry(e.country)) +
+          (e.from ? '<br>' + esc(t('Since {0}', dLong(e.from))) : '') +
+          '<br><small>' + esc(t('Source:')) + ' ' + esc(e.source) + (e.url ? ' · <a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(t('report')) + '</a>' : '') + '</small>',
+          { className: 'gd-pop' }).addTo(layer);
+      });
+      layer.addTo(map);
+      var box = $('emergencies');
+      if (!box) return;
+      box.hidden = false;
+      $('em-count').textContent = ev.length;
+      $('em-updated').textContent = t('Updated: {0}', dLong(d.updated.slice(0, 10)));
+      $('em-list').innerHTML = ev.length ? ev.slice(0, 12).map(function (e) {
+        var col = EM_COLOR[(e.level || '').toLowerCase()] || '#ff9f1a';
+        return '<li><span class="em-ico" style="--c:' + col + '">' + (EM_ICON[e.type] || '!') + '</span><span class="em-t"><b>' + esc(t(EM_TYPE[e.type] || e.type)) + ' · ' + esc(emCountry(e.country)) + '</b><small>' + (e.from ? esc(t('Since {0}', dLong(e.from))) : '') + ' · ' + esc(e.source) + '</small></span>' +
+          (e.url ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener" aria-label="' + esc(t('report')) + '">↗</a>' : '') + '</li>';
+      }).join('') : '<li class="em-none">' + esc(t('No active El Niño-related emergencies are listed right now.')) + '</li>';
+    }).catch(function () {});
+  }
   var live = {};
   function countKpis() {
     if (!window.gdCount) return;
@@ -1025,6 +1059,7 @@
     if (live.river) items.push([t('{0} River', t(live.river[0])), t('{0} m³/s today', live.river[1])]);
     if (live.air) items.push([t('Air quality'), t('{0} cities above the WHO PM2.5 guideline', live.air)]);
     if (live.proj) items.push([t('{0} by the 2040s', live.proj[0]), t('{0} °C warmer (CMIP6)', signed(live.proj[1], 1))]);
+    if (live.emerg != null) items.unshift([t('El Niño emergencies'), t('{0} active in the region', live.emerg)]);
     if (!items.length) return;
     var one = items.map(function (it) { return '<span class="tk-item"><b>' + esc(it[0]) + '</b> ' + esc(it[1]) + '</span>'; }).join('<span class="tk-dot" aria-hidden="true">●</span>');
     $('ticker-track').innerHTML = '<span class="tk-live"><i aria-hidden="true"></i>' + t('LIVE') + '</span>' + one +
@@ -1084,6 +1119,7 @@
     state: function () { return { layer: sat.key, days: sat.back, compare: sat.compare, city: CITIES[city.idx].name, river: RIVERS[riverIdx].name }; }
   };
   loadEnso();
+  loadEmergencies();
   loadRivers();
   loadCities();
   loadProj();
