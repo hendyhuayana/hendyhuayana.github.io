@@ -28,8 +28,8 @@
   --ring: #164030;
   --shadow: 0 10px 30px rgba(0, 0, 0, .18);
   --radius: 18px;
-  --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display: "Montserrat", "Inter", system-ui, sans-serif;
   --hud: rgba(12, 38, 26, .84);
   --hud-line: rgba(255, 255, 255, .12);
   --hud-ink: #ffffff;
@@ -1012,11 +1012,11 @@ html, body { overflow-x: clip; }
   .hero .eyebrow { font-size: .68rem; }
   .hero .handle { display: none; }
 }
-/* running text: aligned left, without hyphens, so words keep even spacing (justified text opened big gaps) */
+/* straight edges on both sides for running text (justified, with hyphenation) */
 /* straight edges on both sides for running text (justified, with hyphenation) */
 .explain p, .explain > div > p, .proj-note, .sec-lede, .xp p, .xp li, .ex-simple, .ex-how li, .tl-item li, .tl-item p:not(.tl-org):not(.tl-sub), .cta-intro p, .card-sub.proj-note,
 .r-card > p:not(.r-status), .path-card span:not(.path-n), .car-text, .svc p, .layer-info, .sources p, .study-body p, .method p, .limits li, .why p, .credits p {
-  text-align: left; -webkit-hyphens: manual; hyphens: manual; text-wrap: pretty;
+  text-align: justify; -webkit-hyphens: auto; hyphens: auto; text-wrap: pretty;
 }
 .proj-note { max-width: none; }
 
@@ -1529,13 +1529,6 @@ section.env { min-height: 0 !important; padding-bottom: 22px; }
   .hero { height: calc(100vh - 116px); height: calc(100svh - 116px); min-height: 460px; max-height: none; }
 }
 
-/* ===== Typography: editorial-scientific (Fraunces titles in normal case + Geist text) ===== */
-h1, h2, h3, .page-h1, .block-h, .xp h3, .foot-name b, .env-place b, .env-h3, .gw-box h2, .env-step, .env-tabs button b,
-.pc-head b, .em-head h3, .comp-name, .comp-dh, .nm b {
-  font-family: var(--display) !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: -.015em !important; }
-.pc-big, .kpi .v, .env-kpi .v, .tile .v, .k-num { font-family: var(--display) !important; font-weight: 600 !important; letter-spacing: -.01em !important; }
-.comp-name { font-size: 1.3rem !important; }
-.wm { font-family: var(--display) !important; font-weight: 700 !important; }
 .env .page-h1 { font-size: clamp(2rem, 4.5vw, 4.1rem) !important; line-height: 1.05; }
 
 /* ===== My topics: side menu · text · live example ===== */
@@ -1625,11 +1618,6 @@ h1, h2, h3, .page-h1, .block-h, .xp h3, .foot-name b, .env-place b, .env-h3, .gw
   .rs-sheet > div { grid-template-columns: 92px 1fr; }
 }
 
-/* ===== Sobriety: highlighter underline instead of a solid lime block ===== */
-.hl, .sec-light .hl { color: inherit !important; padding: 0 .04em; margin: 0;
-  background-image: linear-gradient(transparent 64%, rgba(182,227,79,.85) 64%, rgba(182,227,79,.85) 92%, transparent 92%) !important; background-color: transparent !important; }
-.sec-light .hl { background-image: linear-gradient(transparent 64%, rgba(182,227,79,.75) 64%, rgba(182,227,79,.75) 92%, transparent 92%) !important; }
-
 /* ===== Closing: purpose + figures counted by the page ===== */
 .closing { padding: 72px 0 64px; background: #f6f8f3; color: var(--ink); border-top: 1px solid var(--line); }
 .closing .kicker { color: #1f7a45; }
@@ -1656,9 +1644,9 @@ h1, h2, h3, .page-h1, .block-h, .xp h3, .foot-name b, .env-place b, .env-h3, .gw
 .fc-src .sources p { margin: 0 0 10px; }
 .fc-src .sources a { color: var(--hud-muted); text-decoration: underline; }
 @media (max-width: 860px) { .foot-cols { grid-template-columns: 1fr 1fr; gap: 24px; } .fc-src { grid-column: 1 / -1; order: 3; } }
-/* on dark sections the marker sits under the words, so white letters stay readable */
-.hl { background-image: linear-gradient(transparent 86%, var(--lime) 86%, var(--lime) 97%, transparent 97%) !important; }
-.sec-light .hl, .closing .hl { background-image: linear-gradient(transparent 64%, rgba(182,227,79,.75) 64%, rgba(182,227,79,.75) 92%, transparent 92%) !important; }
-/* body text: Geist, a little tighter so letters and lines don't look spread out */
-body { line-height: 1.55; letter-spacing: -.005em; }
-.sec-lede, .lede, .xp p, .explain p { line-height: 1.55; }
+
+/* new blocks in the original type style (Montserrat titles in capitals) */
+.closing-h { font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; max-width: 26ch; }
+.topics .xp h3, .rs-card h3 { font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; }
+.dm-title { font-weight: 800; }
+.fig b { font-weight: 900; }
