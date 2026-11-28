@@ -281,27 +281,42 @@
     if (tab === 'water') return '<p class="pc-big">' + (s.q != null && s.q >= 1 ? fmt(s.q) + '<small>m³/s · ' + esc(t('nearest river')) + '</small>' : fmt(s.rain, 1) + '<small>mm · ' + esc(t('rain this week')) + '</small>') + '</p>';
   }
   var seq = 0, pinned = null;
+  var TABS = ['biota', 'soil', 'air', 'water'];
+  var WHAT = { biota: 'Species seen by people nearby', soil: 'Acidity and texture of the topsoil', air: 'Fine particles in the air right now', water: 'Nearest river and rain this week' };
+  var SRC = { biota: 'iNaturalist · GBIF', soil: 'SoilGrids (ISRIC)', air: 'Copernicus CAMS', water: 'GloFAS · Open-Meteo' };
+  var datas = {};
+  function paintDetail() {
+    var box = $('comp-detail'), tab = state.tab, d = datas[tab];
+    TABS.forEach(function (x) { var b = $('cb-' + x); if (b) { b.setAttribute('aria-selected', x === tab); b.tabIndex = x === tab ? 0 : -1; } });
+    box.setAttribute('aria-labelledby', 'cb-' + tab);
+    box.innerHTML = '<h3 class="comp-dh">' + esc(t(TITLES[tab])) + ' · ' + esc(placeName()) + '</h3>' +
+      (d === undefined ? '<div class="skeleton tall"></div>' : d === null ? '<p class="pc-none">' + esc(t('This open-data service is busy right now. Please try again in a moment.')) + '</p>' : LOADERS[tab][1](d));
+  }
   function show() {
-    var panel = $('panel-env'), my = ++seq;
+    var my = ++seq;
     var sub = state.placeId ? t(regionOf()) : (state.sub || fmt(state.lat, 3) + ', ' + fmt(state.lon, 3));
     var name = placeName();
-    panel.innerHTML = '<div class="pc-head"><div><b>' + esc(name) + '</b><span>' + esc(sub) + '</span></div>' +
-      '<button type="button" class="pc-pin" id="pc-pin">' + esc(pinned ? t('Compare with {0}', pinned.name) : t('Compare with another place')) + '</button></div>' +
-      '<div id="pc-compare"></div><div class="pc-grid">' + ['biota', 'soil', 'air', 'water'].map(function (tab) {
-        return '<section class="pc-card" id="pc-' + tab + '"><h3><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[tab] + '</svg>' + esc(t(TITLES[tab])) + '</h3><div class="pc-body"><div class="skeleton"></div></div>' +
-          '<details class="pc-more"><summary>' + esc(t('See details')) + '</summary><div class="pc-detail"></div></details></section>';
-      }).join('') + '</div>';
+    $('pc-head').innerHTML = '<div><p class="kicker">' + esc(t('Environmental components of')) + '</p><b>' + esc(name) + '</b><span>' + esc(sub) + '</span></div>' +
+      '<button type="button" class="pc-pin" id="pc-pin">' + esc(pinned ? t('Compare with {0}', pinned.name) : t('Compare with another place')) + '</button>';
+    datas = {};
+    TABS.forEach(function (tab) {
+      var b = $('cb-' + tab);
+      b.querySelector('.comp-val').innerHTML = '<div class="skeleton"></div>';
+    });
+    paintDetail();
     var sums = {};
-    ['biota', 'soil', 'air', 'water'].forEach(function (tab) {
+    TABS.forEach(function (tab) {
       load(tab).then(function (d) {
         if (my !== seq) return;
-        sums[tab] = summary(tab, d);
-        var card = $('pc-' + tab); card.querySelector('.pc-body').innerHTML = headline(tab, sums[tab]);
-        card.querySelector('.pc-detail').innerHTML = LOADERS[tab][1](d);
+        datas[tab] = d; sums[tab] = summary(tab, d);
+        $('cb-' + tab).querySelector('.comp-val').innerHTML = headline(tab, sums[tab]);
+        if (tab === state.tab) paintDetail();
         renderCompare(sums, name);
       }).catch(function () {
         if (my !== seq) return;
-        $('pc-' + tab).querySelector('.pc-body').innerHTML = '<p class="pc-none">' + esc(t('This open-data service is busy right now. Please try again in a moment.')) + '</p>';
+        datas[tab] = null;
+        $('cb-' + tab).querySelector('.comp-val').innerHTML = '<p class="pc-none">' + esc(t('No data here')) + '</p>';
+        if (tab === state.tab) paintDetail();
       });
     });
     $('pc-pin').addEventListener('click', function () {
@@ -311,6 +326,32 @@
       this.textContent = t('Choose another place…');
     });
     lastSums = sums;
+  }
+  function buildBoxes() {
+    $('comp-grid').innerHTML = TABS.map(function (tab) {
+      return '<button type="button" role="tab" class="comp-box c-' + tab + '" id="cb-' + tab + '" data-tab="' + tab + '" aria-controls="comp-detail" aria-selected="false">' +
+        '<span class="comp-top"><span class="comp-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[tab] + '</svg></span>' +
+        '<span class="comp-name">' + esc(t(TITLES[tab])) + '</span></span>' +
+        '<span class="comp-what">' + esc(t(WHAT[tab])) + '</span>' +
+        '<span class="comp-val"></span>' +
+        '<span class="comp-foot"><span>' + esc(SRC[tab]) + '</span><span class="comp-go">' + esc(t('See details')) + ' →</span></span></button>';
+    }).join('');
+    var tabs = TABS.map(function (x) { return $('cb-' + x); });
+    function pick(b, focus) {
+      state.tab = b.dataset.tab; paintDetail(); if (focus) b.focus();
+      try { history.replaceState(null, '', location.search + '#' + state.tab); } catch (e) {}
+    }
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        pick(b);
+        var dt = $('comp-detail'), r = dt.getBoundingClientRect();
+        if (r.top > innerHeight - 120) dt.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      });
+      b.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); pick(tabs[(i + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); pick(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+      });
+    });
   }
   var lastSums = null;
   function renderCompare(sums, name) {
@@ -447,25 +488,9 @@
     list.addEventListener('mousedown', function (e) { var li = e.target.closest('li[role="option"]'); if (li) { e.preventDefault(); choose(found[+li.id.split('-')[1]]); } });
     inp.addEventListener('blur', function () { setTimeout(closeList, 150); });
 
-    var tabs = [].slice.call(document.querySelectorAll('.env-tabs [role="tab"]'));
-    function pick(b, focus) {
-      tabs.forEach(function (x) { var on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
-      if (focus) b.focus();
-      state.tab = b.dataset.tab; show();
-      try { history.replaceState(null, '', '#' + state.tab); } catch (e) {}
-    }
-    tabs.forEach(function (b, i) {
-      b.addEventListener('click', function () { pick(b); });
-      b.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') { e.preventDefault(); pick(tabs[(i + 1) % tabs.length], true); }
-        else if (e.key === 'ArrowLeft') { e.preventDefault(); pick(tabs[(i - 1 + tabs.length) % tabs.length], true); }
-      });
-    });
-    $('panel-env').addEventListener('click', function (e) { if (e.target.closest('.env-retry')) { delete cache[key(state.tab)]; show(); } });
-
-    var h = (location.hash || '').slice(1), start = tabs.find(function (b) { return b.dataset.tab === h; });
-    if (start) tabs.forEach(function (x) { var on = x === start; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
-    if (start) state.tab = h;
+    buildBoxes();
+    $('comp-detail').addEventListener('click', function (e) { if (e.target.closest('.env-retry')) { delete cache[key(state.tab)]; show(); } });
+    var h = (location.hash || '').slice(1); if (TABS.indexOf(h) > -1) state.tab = h;
     var Q = new URLSearchParams(location.search), qlat = parseFloat(Q.get('lat')), qlon = parseFloat(Q.get('lon'));
     if (!isNaN(qlat) && !isNaN(qlon)) {
       state.lat = qlat; state.lon = qlon; state.placeId = null; state.label = Q.get('name') || ''; state.sub = Q.get('sub') || '';

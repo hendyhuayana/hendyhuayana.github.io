@@ -1471,3 +1471,60 @@ section.env { min-height: 0 !important; padding-bottom: 22px; }
 .explain .off-src b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .explain .off-src a { font-weight: 600; color: var(--lime); text-decoration: none; }
 .explain .off-src a:hover, .explain .off-src a:focus-visible { text-decoration: underline; }
+
+/* ===== Environmental data: compact map panel + one box per component ===== */
+.env-stage { height: 68vh; min-height: 480px; max-height: 700px; }
+.env-float { bottom: auto; max-height: calc(100% - 32px); width: min(400px, calc(100% - 32px)); }
+.env-float-head { border-bottom: 0; overflow-y: auto; }
+.env-comp { padding-top: 34px; }
+.env-comp .pc-head { align-items: flex-end; margin-bottom: 18px; }
+.env-comp .pc-head .kicker { margin: 0 0 6px; }
+.env-comp .pc-head b { font-size: clamp(1.5rem, 3.4vw, 2.3rem); line-height: 1.05; }
+.env-comp .pc-head span { display: block; margin-top: 4px; font-size: .95rem; }
+.env-comp .pc-pin { max-width: none; padding: 10px 16px; font-size: .84rem; }
+.comp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.comp-box { --c: #b6e34f; position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 18px; border-radius: 18px; text-align: left; cursor: pointer;
+  background: rgba(255,255,255,.04); border: 1px solid var(--hud-line); color: #fff; font: inherit; overflow: hidden; transition: transform .18s, border-color .18s, background .18s; }
+.comp-box::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--c); }
+.comp-box:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 60%, transparent); }
+.comp-box[aria-selected="true"] { background: color-mix(in srgb, var(--c) 13%, #0d2a1d); border-color: var(--c); box-shadow: 0 0 0 1px var(--c); }
+.comp-box:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
+.c-biota { --c: #8fd94a; } .c-soil { --c: #d9a25c; } .c-air { --c: #7fd0f0; } .c-water { --c: #4e9bff; }
+.comp-top { display: flex; align-items: center; gap: 10px; }
+.comp-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); }
+.comp-ico svg { width: 22px; height: 22px; }
+.comp-name { font: 900 1.15rem/1 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--c); }
+.comp-what { font-size: .86rem; line-height: 1.35; color: var(--hud-muted); }
+.comp-val { flex: 1; min-height: 64px; }
+.comp-val .skeleton { height: 56px; }
+.comp-val .pc-big { font-size: 1.9rem; }
+.comp-val .pc-big small { font-size: .8rem; }
+.comp-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--hud-line); font-size: .72rem; color: var(--hud-muted); }
+.comp-go { flex: none; font-weight: 700; color: var(--c); font-size: .8rem; }
+.comp-box[aria-selected="true"] .comp-go { visibility: hidden; }
+.comp-detail { margin-top: 16px; padding: 22px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--hud-line); scroll-margin-top: 80px; }
+.comp-dh { margin: 0 0 14px; font: 900 1.1rem/1.2 var(--display); text-transform: uppercase; color: var(--lime); }
+.comp-detail .env-place { display: none; }
+.comp-detail .env-kpis { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.comp-detail .sp-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+@media (max-width: 980px) { .comp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .env-stage { height: auto; max-height: none; }
+  .env-float { max-height: none; width: auto; }
+  .env-comp .pc-head { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 520px) {
+  .comp-grid { gap: 10px; }
+  .comp-box { padding: 14px; gap: 8px; }
+  .comp-what { display: none; }
+  .comp-name { font-size: .95rem; }
+  .comp-ico { width: 32px; height: 32px; }
+  .comp-val .pc-big { font-size: 1.45rem; }
+  .comp-foot > span:first-child { display: none; }
+  .comp-detail { padding: 16px; }
+}
+.comp-detail .env-spark svg { display: block; max-width: 780px; }
+/* the live ticker always fits on the first screen of any computer */
+@media (min-width: 981px) {
+  .hero { height: calc(100vh - 116px); height: calc(100svh - 116px); min-height: 460px; max-height: none; }
+}
