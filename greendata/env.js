@@ -395,6 +395,7 @@
     state.label = place ? place.name : found ? found.name : ''; state.sub = found ? found.sub : '';
     if (zoom && map) map.setView([lat, lon], zoom, { animate: !reduce });
     $('env-place').value = place ? place.id : 'custom';
+    document.querySelectorAll('#env-place-list button').forEach(function (b) { b.setAttribute('aria-selected', !!place && b.dataset.id === place.id); });
     if (marker) marker.setLatLng([lat, lon]);
     if (map && !zoom) map.panTo([lat, lon], { animate: !reduce });
     show();
@@ -406,6 +407,13 @@
     sel.innerHTML = '<optgroup label="' + esc(t('Peru')) + '">' + opts(PLACES.filter(function (p) { return !p.world; })) + '</optgroup>' +
       '<optgroup label="' + esc(t('Around the world')) + '">' + opts(PLACES.filter(function (p) { return p.world; })) + '</optgroup>' +
       '<option value="custom" hidden>' + esc(t('Point chosen on the map')) + '</option>';
+    // the same places as buttons (left column)
+    var pl = $('env-place-list');
+    if (pl) {
+      function grp(title, list) { return '<p class="epl-h">' + esc(title) + '</p>' + list.map(function (p) { return '<button type="button" role="option" data-id="' + p.id + '" aria-selected="' + (p.id === state.placeId) + '"><b>' + esc(t(p.name)) + '</b><span>' + esc(t(p.region)) + '</span></button>'; }).join(''); }
+      pl.innerHTML = grp(t('Peru'), PLACES.filter(function (p) { return !p.world; })) + grp(t('Around the world'), PLACES.filter(function (p) { return p.world; }));
+      pl.addEventListener('click', function (e) { var b = e.target.closest('button[data-id]'); if (!b) return; var p = PLACES.find(function (x) { return x.id === b.dataset.id; }); if (p) setPoint(p.lat, p.lon, p, null, 9); });
+    }
     sel.addEventListener('change', function () { var p = PLACES.find(function (x) { return x.id === sel.value; }); if (p) setPoint(p.lat, p.lon, p, null, 9); });
 
     map = L.map('env-map', { zoomControl: true, scrollWheelZoom: false, attributionControl: true, zoomSnap: 0.25, minZoom: 2, worldCopyJump: true }).setView([-10, -60], 3);
@@ -453,7 +461,7 @@
       '<div class="svc-url"><code>' + esc(WMTS) + '</code><button type="button" class="svc-copy" data-copy="' + esc(WMTS) + '">' + esc(t('Copy')) + '</button></div>' +
       '<ul>' + OCEAN.map(function (o) { return '<li><b>' + esc(t(o[1])) + '</b><code>' + esc(o[0]) + '</code><button type="button" class="svc-copy" data-copy="' + esc(o[0]) + '">' + esc(t('Copy')) + '</button></li>'; }).join('') + '</ul>' +
       '<p class="src-line"><b>' + esc(t('Source:')) + '</b> NASA Global Imagery Browse Services (GIBS), NASA EOSDIS.</p></details>';
-    head.appendChild(ocBox);
+    head.insertBefore(ocBox, head.querySelector('.env-lbl'));
     $('env-ocean').addEventListener('change', function () {
       if (ocLayer) { map.removeLayer(ocLayer); ocLayer = null; }
       var o = OCEAN[+this.value]; if (!o) return;

@@ -1781,3 +1781,50 @@ button.f-row[aria-selected="true"] { background: rgba(182,227,79,.09); box-shado
 .comp-detail .sp-grid > * { background: rgba(255,255,255,.04); border-color: var(--hud-line); }
 .comp-detail a { color: var(--lime); }
 .env-split .env-float { background: #0f3324; border-radius: 12px; }
+
+/* ===== Environmental data in three parts: places · map · components ===== */
+.env-stage.env-three { grid-template-columns: 270px minmax(0, 1fr) minmax(360px, 440px); }
+.env-three .env-places { position: sticky; top: 60px; align-self: start; height: calc(100vh - 60px); min-height: 520px; overflow-y: auto; padding: 18px 14px; border-right: 1px solid var(--hud-line); background: #0c2a1d; scrollbar-width: thin; }
+.env-three .env-float { position: static; width: auto; margin: 0; padding: 0; border: 0; background: none; backdrop-filter: none; overflow: visible; max-height: none; }
+.env-three .env-float-head { padding: 0; border: 0; }
+.env-three .env-ocean { margin: 0 0 14px; }
+.env-three .env-place-sel { display: none; }
+.env-place-list { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+.epl-h { margin: 12px 0 6px; font: 600 .68rem/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--hud-muted); }
+.env-place-list button { display: flex; flex-direction: column; gap: 1px; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: none; color: #e8f1ea; font: inherit; text-align: left; cursor: pointer; }
+.env-place-list button b { font-weight: 600; font-size: .88rem; }
+.env-place-list button span { font-size: .74rem; color: var(--hud-muted); }
+.env-place-list button:hover { background: rgba(255,255,255,.05); }
+.env-place-list button[aria-selected="true"] { background: rgba(182,227,79,.12); box-shadow: inset 3px 0 0 var(--lime); }
+.env-place-list button[aria-selected="true"] b { color: var(--lime); }
+.env-three .env-side { padding: 20px 20px 36px; }
+/* the four components as buttons (2 × 2) */
+.env-three .comp-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0; border: 0; background: none; border-radius: 0; }
+.env-three .f-top, .env-three .f-hd, .env-three .f-ind, .env-three .f-ref, .env-three .f-go, .env-three .f-photos { display: none !important; }
+.env-three .f-foot { grid-column: 1 / -1; padding: 4px 2px 0; font-size: .72rem; }
+.env-three button.f-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; border: 1px solid var(--hud-line); border-radius: 12px; background: #0f3324; grid-template-columns: none; grid-template-areas: none; }
+.env-three .f-comp { font-size: .8rem; letter-spacing: .08em; color: var(--hud-muted); }
+.env-three .f-val { font-size: 1.35rem; justify-content: flex-start; }
+.env-three .f-st { font-size: .78rem; font-weight: 500; justify-content: flex-start; }
+.env-three button.f-row[aria-selected="true"] { border-color: var(--lime); background: rgba(182,227,79,.1); box-shadow: none; }
+.env-three button.f-row[aria-selected="true"] .f-comp { color: var(--lime); }
+.env-three .comp-detail { margin-top: 12px; border-radius: 12px; border-top: 1px solid var(--hud-line); }
+.env-three .comp-detail .env-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.env-three .comp-detail .env-kpi:nth-child(odd) { padding-left: 0; border-left: 0; }
+@media (max-width: 1180px) {
+  .env-stage.env-three { grid-template-columns: minmax(0, 1fr) minmax(340px, 420px); }
+  .env-three .env-places { grid-column: 1 / -1; position: static; height: auto; min-height: 0; overflow: visible; border-right: 0; border-bottom: 1px solid var(--hud-line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 18px; }
+  .env-three .env-place-list { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; }
+  .env-three .epl-h { display: none; }
+  .env-three .env-place-list button { flex: none; width: auto; border: 1px solid var(--hud-line); border-radius: 999px; padding: 6px 12px; }
+  .env-three .env-place-list button span { display: none; }
+}
+@media (max-width: 860px) {
+  .env-stage.env-three { display: block; }
+  .env-three .env-places { display: block; padding: 14px 16px; }
+}
+@media (max-width: 1180px) and (min-width: 861px) {
+  .env-three .env-places { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "s o" "l l"; align-items: start; gap: 8px 18px; }
+  .env-three .env-float-head { display: contents; }
+  .env-three .env-search { grid-area: s; } .env-three .env-ocean { grid-area: o; margin: 0; } .env-three .env-lbl { display: none; } .env-three .env-place-list { grid-area: l; }
+}
