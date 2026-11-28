@@ -81,7 +81,7 @@
       return getJSON('data/emergencies.json?h=' + H).then(function (d) {
         var ev = d.events || [];
         var rows = ev.length ? ev.map(function (e) {
-          return '<li class="lv-' + esc(e.level) + '"><span class="dm-type">' + (e.type === 'drought' ? '☀' : '💧') + '</span><b>' + esc(t(TYPE[e.type] || 'Event')) + ' · ' + esc((e.country || '').split(',').map(function (c) { return t(c.trim()); }).join(', ')) + '</b><code>' + esc(t('Since {0}', day(e.from))) + '</code></li>';
+          return '<li class="lv-' + esc(e.level) + '"><span class="dm-type" style="--t:' + (e.type === 'drought' ? '#e0861b' : '#2d7ff9') + '">' + (e.type === 'drought' ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M5.6 18.4l1.7-1.7M16.7 7.3l1.7-1.7"/></svg>' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3.5s6 6.6 6 10.7a6 6 0 1 1-12 0c0-4.1 6-10.7 6-10.7z"/></svg>') + '</span><b>' + esc(t(TYPE[e.type] || 'Event')) + ' · ' + esc((e.country || '').split(',').map(function (c) { return t(c.trim()); }).join(', ')) + '</b><code>' + esc(t('Since {0}', day(e.from))) + '</code></li>';
         }).join('') : '<li>' + esc(t('No active events right now')) + '</li>';
         return frame(t('Active floods and droughts · {0}', ev.length), '<ul class="dm-list">' + rows + '</ul><p class="dm-note">' + esc(t('Updated: {0}', day(d.updated))) + '</p>',
           '<a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a>');
