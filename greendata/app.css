@@ -1924,3 +1924,5 @@ button.f-row[aria-selected="true"] { background: rgba(182,227,79,.09); box-shado
   .env-two .comp-overlay button.f-row { flex-direction: column; justify-content: center; padding: 10px 4px; background: #0f3324; }
   .env-two .comp-overlay .f-comp { flex-direction: column; gap: 4px; font-size: .68rem; letter-spacing: .04em; }
 }
+.env-overlay .env-ocean .env-lbl { display: block; flex-basis: 100%; margin: 2px 2px 0; color: #e8f1ea; font-size: .64rem; }
+.env-layer-src { flex-basis: 100%; margin: 0 2px; font: 500 .68rem/1.3 "Geist Mono", ui-monospace, monospace; color: #d3e0d7; }

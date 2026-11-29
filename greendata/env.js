@@ -440,35 +440,61 @@
     if (window.gdMapTools) window.gdMapTools(map, { home: [[-60, -170], [75, 175]], base: baseLayer, labels: labelsLayer, baseKey: 'sat', onLocate: function (ll) { setPoint(+ll[0].toFixed(4), +ll[1].toFixed(4), null, { name: t('Your location'), sub: '' }); } });
     // ocean layers from NASA GIBS on top of the map (the same WMTS services can be added to ArcGIS)
     var WMTS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi?SERVICE=WMTS&REQUEST=GetCapabilities';
-    var OCEAN = [
-      ['GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies', 'Sea temperature anomaly (El Niño)', 7, 1],
-      ['GHRSST_L4_MUR_Sea_Surface_Temperature', 'Sea temperature', 7, 1],
-      ['VIIRS_NOAA20_Chlorophyll_a', 'Chlorophyll-a (phytoplankton) · VIIRS NOAA-20', 7, 1],
-      ['VIIRS_NOAA21_Chlorophyll_a', 'Chlorophyll-a · VIIRS NOAA-21', 7, 1],
-      ['S3A_OLCI_Chlorophyll_a', 'Chlorophyll-a · Sentinel-3A', 7, 2],
-      ['OCI_PACE_Chlorophyll_a', 'Chlorophyll-a · PACE', 7, 1],
-      ['SMAP_L3_Sea_Surface_Salinity_CAP_8Day_RunningMean', 'Sea surface salinity · SMAP', 6, 4],
-      ['IMERG_Precipitation_Rate', 'Rainfall · GPM IMERG', 6, 1],
-      ['VIIRS_NOAA20_Photosynthetically_Available_Radiation', 'Sunlight for photosynthesis (PAR)', 7, 1]
-    ];
+    // open data layers on the map: NASA GIBS (ocean, water, land, air), plus biodiversity tiles from iNaturalist and GBIF
+    var GROUPS = [['Ocean', [
+        ['GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies', 'Sea temperature anomaly (El Niño)', 7, 2],
+        ['GHRSST_L4_MUR_Sea_Surface_Temperature', 'Sea temperature', 7, 2],
+        ['VIIRS_NOAA20_Chlorophyll_a', 'Chlorophyll-a (phytoplankton) · VIIRS NOAA-20', 7, 1],
+        ['OCI_PACE_Chlorophyll_a', 'Chlorophyll-a · PACE', 7, 1],
+        ['S3A_OLCI_Chlorophyll_a', 'Chlorophyll-a · Sentinel-3A', 7, 2],
+        ['SMAP_L3_Sea_Surface_Salinity_CAP_8Day_RunningMean', 'Sea surface salinity · SMAP', 6, 4],
+        ['VIIRS_NOAA20_Photosynthetically_Available_Radiation', 'Sunlight for photosynthesis (PAR)', 7, 1]]],
+      ['Water & climate', [
+        ['IMERG_Precipitation_Rate', 'Rainfall (GPM IMERG)', 6, 2],
+        ['SMAP_L4_Analyzed_Root_Zone_Soil_Moisture', 'Soil moisture', 6, 4],
+        ['MODIS_Terra_NDSI_Snow_Cover', 'Snow & glaciers', 8, 1]]],
+      ['Land', [
+        ['VIIRS_NOAA20_CorrectedReflectance_TrueColor', 'True color', 9, 1, 'jpg'],
+        ['MODIS_Terra_NDVI_8Day', 'Vegetation (NDVI)', 9, 2],
+        ['MODIS_Terra_Land_Surface_Temp_Day', 'Land surface temperature', 7, 1]]],
+      ['Air & fire', [
+        ['MODIS_Combined_MAIAC_L2G_AerosolOpticalDepth', 'Aerosols (smoke & dust)', 7, 2],
+        ['VIIRS_NOAA21_Thermal_Anomalies_375m_All', 'Active fires (VIIRS)', 0, 1, 'wms']]],
+      ['Biodiversity', [
+        ['inat', 'Biodiversity observations · iNaturalist', 0, 0, 'inat'],
+        ['gbif', 'Biodiversity records · GBIF', 0, 0, 'gbif']]]];
+    var OCEAN = [];
+    GROUPS.forEach(function (g) { g[1].forEach(function (o) { o.group = g[0]; OCEAN.push(o); }); });
+    var SRCNOTE = { inat: 'iNaturalist (research-grade observations)', gbif: 'GBIF occurrence density' };
     var ocLayer = null;
     var head = document.querySelector('.env-float-head');
     var ocBox = document.createElement('div'); ocBox.className = 'env-ocean';
-    ocBox.innerHTML = '<label class="env-lbl" for="env-ocean">' + esc(t('Ocean layer on the map (NASA)')) + '</label>' +
-      '<select id="env-ocean"><option value="">' + esc(t('None')) + '</option>' + OCEAN.map(function (o, i) { return '<option value="' + i + '">' + esc(t(o[1])) + '</option>'; }).join('') + '</select>' +
+    var gibsOnly = OCEAN.filter(function (o) { return !o[4] || o[4] === 'jpg' || o[4] === 'wms'; });
+    ocBox.innerHTML = '<label class="env-lbl" for="env-ocean">' + esc(t('Open data layer on the map')) + '</label>' +
+      '<select id="env-ocean"><option value="">' + esc(t('No layer')) + '</option>' + GROUPS.map(function (g) {
+        return '<optgroup label="' + esc(t(g[0])) + '">' + g[1].map(function (o) { return '<option value="' + OCEAN.indexOf(o) + '">' + esc(t(o[1])) + '</option>'; }).join('') + '</optgroup>';
+      }).join('') + '</select>' +
+      '<p class="env-layer-src" id="env-layer-src" hidden></p>' +
       '<details class="env-services"><summary>' + esc(t('Services for ArcGIS and other viewers')) + '</summary>' +
       '<p>' + esc(t('Add this WMTS service in ArcGIS (Add layer › From the web › WMTS) and choose the layer by its name:')) + '</p>' +
       '<div class="svc-url"><code>' + esc(WMTS) + '</code><button type="button" class="svc-copy" data-copy="' + esc(WMTS) + '">' + esc(t('Copy')) + '</button></div>' +
-      '<ul>' + OCEAN.map(function (o) { return '<li><b>' + esc(t(o[1])) + '</b><code>' + esc(o[0]) + '</code><button type="button" class="svc-copy" data-copy="' + esc(o[0]) + '">' + esc(t('Copy')) + '</button></li>'; }).join('') + '</ul>' +
+      '<ul>' + gibsOnly.map(function (o) { return '<li><b>' + esc(t(o[1])) + '</b><code>' + esc(o[0]) + '</code><button type="button" class="svc-copy" data-copy="' + esc(o[0]) + '">' + esc(t('Copy')) + '</button></li>'; }).join('') + '</ul>' +
       '<p class="src-line"><b>' + esc(t('Source:')) + '</b> NASA Global Imagery Browse Services (GIBS), NASA EOSDIS.</p></details>';
     head.insertBefore(ocBox, head.querySelector('label[for="env-place"]'));
     $('env-ocean').addEventListener('change', function () {
       if (ocLayer) { map.removeLayer(ocLayer); ocLayer = null; }
-      var o = OCEAN[+this.value]; if (!o) return;
-      var d = new Date(Date.now() - o[3] * 864e5).toISOString().slice(0, 10);
-      ocLayer = L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/' + o[0] + '/default/' + d + '/GoogleMapsCompatible_Level' + o[2] + '/{z}/{y}/{x}.png',
-        { maxNativeZoom: o[2], maxZoom: 13, opacity: .85, attribution: 'NASA GIBS' }).addTo(map);
-      if (map.getZoom() > 6) map.setZoom(5);
+      var o = OCEAN[+this.value], src = $('env-layer-src');
+      if (!this.value || !o) { src.hidden = true; return; }
+      var d = new Date(Date.now() - o[3] * 864e5).toISOString().slice(0, 10), kind = o[4];
+      if (kind === 'inat') ocLayer = L.tileLayer('https://api.inaturalist.org/v1/heatmap/{z}/{x}/{y}.png?quality_grade=research', { maxZoom: 13, opacity: .9, attribution: 'iNaturalist' });
+      else if (kind === 'gbif') ocLayer = L.tileLayer('https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?style=classic.poly&bin=hex&hexPerTile=40', { maxZoom: 13, opacity: .85, attribution: 'GBIF' });
+      else if (kind === 'wms') ocLayer = L.tileLayer.wms('https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi', { layers: o[0], format: 'image/png', transparent: true, time: d, maxZoom: 13, attribution: 'NASA GIBS' });
+      else ocLayer = L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/' + o[0] + '/default/' + d + '/GoogleMapsCompatible_Level' + o[2] + '/{z}/{y}/{x}.' + (kind === 'jpg' ? 'jpg' : 'png'),
+        { maxNativeZoom: o[2], maxZoom: 13, opacity: kind === 'jpg' ? 1 : .85, attribution: 'NASA GIBS' });
+      ocLayer.addTo(map);
+      src.hidden = false;
+      src.textContent = t('Source:') + ' ' + (SRCNOTE[kind] ? t(SRCNOTE[kind]) : 'NASA GIBS · ' + t('Image date: {0}', d));
+      if (!kind && map.getZoom() > o[2]) map.setZoom(Math.min(o[2], 6));
     });
     ocBox.addEventListener('click', function (e) {
       var b = e.target.closest('.svc-copy'); if (!b) return;
