@@ -52,7 +52,7 @@
 
   </section>
 
-  <section class="env-stage env-split env-three env-two" aria-label="Environmental data map">
+  <section class="env-stage env-split env-three env-two env-resizable" aria-label="Environmental data map">
     <div class="env-map-col">
       <div class="env-map" id="env-map" role="application" aria-label="Map: tap to choose a point"></div>
       <aside class="env-float env-overlay" aria-label="Search a place">
@@ -68,6 +68,7 @@
       </aside>
       <div class="comp-grid comp-overlay" id="comp-grid" role="tablist" aria-label="Environmental components"></div>
     </div>
+    <div class="env-resizer" id="env-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the map and the details" tabindex="0" title="Drag to widen or narrow the panel · double-click to reset"><span aria-hidden="true"></span></div>
     <div class="env-side">
       <div class="env-comp" aria-label="Environmental components">
         <div class="pc-head" id="pc-head"></div>
@@ -93,6 +94,7 @@
 <script src="../vendor/leaflet.js"></script>
 <script src="../maptools.js"></script>
 <script src="../env.js"></script>
+<script src="../resizer.js"></script>
 <script src="../ui.js"></script>
 <script src="../ux.js"></script>
 </body>
