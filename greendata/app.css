@@ -1953,3 +1953,26 @@ body.env-resizing .env-map { pointer-events: none; }
 @media (max-width: 860px) {
   .env-resizer { display: none; }
 }
+
+/* whole right column on a light background, matching the detail card */
+.env-two .env-side { --ink: #17251d; --ink-2: #34483c; --muted: #5d7064; --hud-muted: #5d7064; --hud-line: #d6ded2; --lime: #2f7d32;
+  background: #f3f6f0; color: #17251d; color-scheme: light; }
+.env-two .env-side .pc-head b { color: #0f2d1f; }
+.env-two .env-side .pc-head span { color: #5d7064; }
+.env-two .env-side .kicker { color: #b4691a; }
+.env-two .env-side .kicker::before { background: #e0a336; }
+.env-two .env-side .pc-pin { color: #1f6b2a; border-color: rgba(47,125,50,.55); }
+.env-two .env-side .pc-pin:hover { background: rgba(47,125,50,.08); }
+.env-two .env-side .comp-detail { background: #fff; box-shadow: 0 1px 2px rgba(15,45,31,.06), 0 6px 18px rgba(15,45,31,.06); }
+.env-two .env-side .pc-card { background: #fff; border-color: #d6ded2; }
+.env-two .env-side .pc-big, .env-two .env-side .pc-table td { color: #0f2d1f; }
+.env-two .env-side .pc-card h3, .env-two .env-side .pc-table thead th { color: #2f7d32; }
+.env-two .env-side .skeleton { background: linear-gradient(90deg, #e6ece2, #f3f6f0, #e6ece2); background-size: 200% 100%; }
+.env-two .env-side select, .env-two .env-side input { color-scheme: light; background-color: #fff; color: #17251d; border-color: #c9d4c4; }
+.env-two .env-side select option { background: #fff; color: #17251d; }
+.env-resizable .env-resizer { background: #e4ebdf; border-color: #d6ded2; }
+.env-resizable .env-resizer span { background: #2f7d32; opacity: .55; box-shadow: none; }
+.env-resizable .env-resizer:hover, .env-resizable .env-resizer:focus-visible, .env-resizable .env-resizer.is-active { background: #d3e4c9; }
+.env-resizable .env-resizer:hover span, .env-resizable .env-resizer:focus-visible span, .env-resizable .env-resizer.is-active span { background: #2f7d32; opacity: 1; }
+.env-two .env-side { align-self: stretch; min-height: calc(100vh - 60px); }
+@media (max-width: 860px) { .env-two .env-side { min-height: 0; } }
