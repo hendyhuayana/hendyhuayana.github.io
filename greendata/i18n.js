@@ -41,7 +41,10 @@
   // t('Text with {0}', value) → translated text with the values filled in
   window.t = function (s) {
     var d = ensure(), out = d && d[s] ? d[s] : s, a = arguments;
-    return String(out).replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; });
+    var r = String(out).replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; });
+    // Spanish contractions when a filled-in name starts with "el": a el → al, de el → del
+    if (lang === 'es') r = r.replace(/\b([Aa]) el /g, '$1l ').replace(/\b([Dd])e el /g, '$1el ');
+    return r;
   };
 
   if (lang !== 'en') {

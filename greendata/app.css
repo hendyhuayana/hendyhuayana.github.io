@@ -1926,3 +1926,16 @@ button.f-row[aria-selected="true"] { background: rgba(182,227,79,.09); box-shado
 }
 .env-overlay .env-ocean .env-lbl { display: block; flex-basis: 100%; margin: 2px 2px 0; color: #e8f1ea; font-size: .64rem; }
 .env-layer-src { flex-basis: 100%; margin: 0 2px; font: 500 .68rem/1.3 "Geist Mono", ui-monospace, monospace; color: #d3e0d7; }
+
+/* detail panel: soft light background (not all dark) */
+.env-two .env-side .comp-detail { --ink: #17251d; --ink-2: #34483c; --muted: #5d7064; --lime: #2f7d32; --series-1: #3f8f3a; --ref: #8a9a8f; --hud-line: #d6ded2;
+  background: #eef3ea; color: #17251d; border: 1px solid #d6ded2; border-radius: 14px; }
+.env-two .env-side .comp-dh { color: #1f5f24; border-bottom: 2px solid #17251d; }
+.env-two .env-side .comp-detail .env-kpi .v { color: #0f2d1f; }
+.env-two .env-side .comp-detail .env-kpi .k { color: #34483c; }
+.env-two .env-side .comp-detail .env-h3 { color: #34483c; }
+.env-two .env-side .comp-detail .eb-bar { background: #d9e2d4; } .env-two .env-side .comp-detail .eb-bar i { background: #3f8f3a; }
+.env-two .env-side .comp-detail .sp-grid > * { background: #fff; border-color: #d6ded2; }
+.env-two .env-side .comp-detail a { color: #1f6b2a; }
+.env-two .env-side .comp-detail .ex-simple b { color: #2f7d32; }
+.env-two .env-side .comp-detail .ex-simple, .env-two .env-side .comp-detail .ex-simple strong { color: #17251d; }
