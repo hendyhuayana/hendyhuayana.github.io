@@ -56,7 +56,7 @@
     });
   }
 
-  function renderThesisMap(d) {
+  function renderStudyMap(d) {
     var pts = (d.sampling && d.sampling.points || []).filter(function (p) { return num(p.lat) && num(p.lon); });
     if (d.sampling && d.sampling.date) $('study-site').textContent = tr('{0} · sampled {1}', tr(d.sampling.site || 'Quiulacocha, Pasco, Peru'), dLong(d.sampling.date));
     if (!pts.length) return;
@@ -75,7 +75,7 @@
     else studyMap.fitBounds(group.getBounds(), { padding: [40, 40], maxZoom: 16 });
   }
 
-  function renderThesisConc(d) {
+  function renderStudyConc(d) {
     var std = d.standard || {}, rows = (d.metals || []).filter(function (m) {
       return num(m.initial_mg_L) && (num(m.final_pitahaya_mg_L) || num(m.final_zapallo_mg_L));
     });
@@ -124,7 +124,7 @@
     return true;
   }
 
-  function renderThesisRemoval(d) {
+  function renderStudyRemoval(d) {
     var rows = (d.metals || []).map(function (m) { return { metal: m.metal, v: BIO.map(function (b) { return removalOf(m, b.key); }) }; })
       .filter(function (r) { return r.v.some(num); });
     $('study-removal').hidden = !rows.length;
@@ -163,7 +163,7 @@
     return true;
   }
 
-  function renderThesisOptimal(d) {
+  function renderStudyOptimal(d) {
     var FIELDS = [['dose_mg_L', 'Dose', 'mg/L'], ['pH', 'pH', ''], ['rapid_mix_rpm', 'Rapid mix', 'rpm'], ['rapid_mix_min', 'Rapid mix time', 'min'],
       ['slow_mix_rpm', 'Slow mix', 'rpm'], ['slow_mix_min', 'Slow mix time', 'min'], ['settling_min', 'Settling', 'min']];
     var cards = (d.optimal_conditions || []).map(function (o) {
@@ -178,7 +178,7 @@
     return !!cards;
   }
 
-  function renderThesisRF(d) {
+  function renderStudyRF(d) {
     var rf = d.random_forest || {}, has = num(rf.r2_test) || num(rf.rmse_test);
     $('study-rf').hidden = !has;
     if (!has) return false;
@@ -209,11 +209,11 @@
     return true;
   }
 
-  function renderThesis() {
+  function renderStudy() {
     var d = study; if (!d) return;
-    renderThesisMap(d);
+    renderStudyMap(d);
     if (num(d.design && d.design.jar_test_runs)) $('study-runs').textContent = ' (' + tr('{0} runs', fmt(d.design.jar_test_runs)) + ')';
-    var any = [renderThesisConc(d), renderThesisRemoval(d), renderThesisOptimal(d), renderThesisRF(d)].some(Boolean);
+    var any = [renderStudyConc(d), renderStudyRemoval(d), renderStudyOptimal(d), renderStudyRF(d)].some(Boolean);
     var img = d.idw_map_image;
     if (img && /^img\/[\w.\-\/]+\.(png|jpe?g|webp)$/i.test(img)) { $('study-idw-img').src = BASE + img; $('study-idw').hidden = false; any = true; }
     $('study-soon').hidden = any;
@@ -221,7 +221,7 @@
     var lim = (d.limitations || []).filter(function (x) { return typeof x === 'string' && x.trim(); });
     if (lim.length) $('study-limits').innerHTML = lim.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
   }
-  function loadThesis() {
+  function loadStudy() {
     var demo = /[?&]demo=1\b/.test(location.search);
     if (demo) {
       var ban = document.createElement('div');
@@ -229,16 +229,16 @@
       ban.textContent = tr('DEMO DATA — NOT REAL RESULTS');
       $('study').prepend(ban);
     }
-    return fetchJSON(BASE + (demo ? 'data/study_demo.json' : 'data/study_results.json')).then(function (d) { study = d; renderThesis(); })
+    return fetchJSON(BASE + (demo ? 'data/study_demo.json' : 'data/study_results.json')).then(function (d) { study = d; renderStudy(); })
       .catch(function (e) { console.error(e); });
   }
 
 
-  loadThesis();
+  loadStudy();
   var lastW = window.innerWidth, rt;
   window.addEventListener('resize', function () {
     if (window.innerWidth === lastW || !study) return;
     lastW = window.innerWidth; clearTimeout(rt);
-    rt = setTimeout(function () { renderThesisRemoval(study); renderThesisRF(study); }, 150);
+    rt = setTimeout(function () { renderStudyRemoval(study); renderStudyRF(study); }, 150);
   });
 })();
