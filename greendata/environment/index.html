@@ -52,24 +52,27 @@
 
   </section>
 
-  <section class="env-stage env-split" aria-label="Environmental data map">
-    <div class="env-map-col"><div class="env-map" id="env-map" role="application" aria-label="Map: tap to choose a point"></div></div>
-    <div class="env-side">
-      <aside class="env-float" aria-label="Environmental data">
+  <section class="env-stage env-split env-three env-two env-resizable" aria-label="Environmental data map">
+    <div class="env-map-col">
+      <div class="env-map" id="env-map" role="application" aria-label="Map: tap to choose a point"></div>
+      <aside class="env-float env-overlay" aria-label="Search a place">
         <div class="env-float-head">
           <div class="env-search">
             <svg class="env-search-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input type="search" id="env-search" placeholder="Search any place in the world: Galápagos, Bogotá, Cusco…" aria-label="Search any place in the world" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="env-results" aria-autocomplete="list">
+            <input type="search" id="env-search" placeholder="Search a place: Lima, Galápagos, Cusco…" aria-label="Search a place" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="env-results" aria-autocomplete="list">
             <ul id="env-results" class="env-results" role="listbox" hidden></ul>
           </div>
-          <label class="env-lbl" for="env-place">or a featured place · or tap the map</label>
-          <select id="env-place"></select>
+          <label class="env-lbl" for="env-place" hidden>Featured place</label>
+          <select id="env-place" class="env-place-sel" hidden></select>
         </div>
       </aside>
+      <div class="comp-grid comp-overlay" id="comp-grid" role="tablist" aria-label="Environmental components"></div>
+    </div>
+    <div class="env-resizer" id="env-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize the map and the details" tabindex="0" title="Drag to widen or narrow the panel · double-click to reset"><span aria-hidden="true"></span></div>
+    <div class="env-side">
       <div class="env-comp" aria-label="Environmental components">
         <div class="pc-head" id="pc-head"></div>
         <div id="pc-compare"></div>
-        <div class="comp-grid" id="comp-grid" role="tablist" aria-label="Environmental components"></div>
         <div class="comp-detail" id="comp-detail" role="tabpanel" aria-live="polite"></div>
       </div>
     </div>
@@ -91,6 +94,7 @@
 <script src="../vendor/leaflet.js"></script>
 <script src="../maptools.js"></script>
 <script src="../env.js"></script>
+<script src="../resizer.js"></script>
 <script src="../ui.js"></script>
 <script src="../ux.js"></script>
 </body>
