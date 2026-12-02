@@ -1,17 +1,29 @@
 {
- "updated": "2026-12-01T06:13:49Z",
+ "updated": "2026-12-02T03:42:02Z",
  "events": [
   {
    "source": "GDACS",
    "type": "flood",
    "title": "Flood · Peru",
    "country": "Peru",
-   "lat": -5.0,
-   "lon": -78.0,
+   "lat": -9.3056,
+   "lon": -77.5619,
    "level": "green",
    "from": "2026-10-26",
+   "to": "2026-11-30",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104259&episodeid=14&eventtype=FL"
+  },
+  {
+   "source": "GDACS",
+   "type": "flood",
+   "title": "Flood · Colombia",
+   "country": "Colombia",
+   "lat": 4.0356,
+   "lon": -75.2087,
+   "level": "green",
+   "from": "2026-11-18",
    "to": "2026-11-29",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104259&episodeid=13&eventtype=FL"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104294&episodeid=2&eventtype=FL"
   },
   {
    "source": "GDACS",
