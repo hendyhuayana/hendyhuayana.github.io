@@ -176,5 +176,12 @@
     }
   }
 
+  // each language version points to itself, so search engines can list it (see the hreflang links in each page)
+  try {
+    if (lang !== 'es' && new URLSearchParams(location.search).get('lang') === lang) {
+      var cn = document.querySelector('link[rel="canonical"]');
+      if (cn) cn.href = cn.href.split('?')[0] + '?lang=' + lang;
+    }
+  } catch (e) {}
   document.addEventListener('DOMContentLoaded', function () { translateStatic(); addSwitcher(); });
 })();
