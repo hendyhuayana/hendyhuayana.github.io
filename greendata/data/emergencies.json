@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-04T22:47:31Z",
+ "updated": "2026-12-05T08:32:02Z",
  "events": [
+  {
+   "source": "GDACS",
+   "type": "drought",
+   "title": "Drought · Colombia",
+   "country": "Colombia",
+   "lat": 7.036,
+   "lon": -66.243,
+   "level": "orange",
+   "from": "2022-09-21",
+   "to": "2026-12-03",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=15&eventtype=DR"
+  },
   {
    "source": "GDACS",
    "type": "flood",
@@ -12,18 +24,6 @@
    "from": "2026-10-26",
    "to": "2026-12-02",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104259&episodeid=15&eventtype=FL"
-  },
-  {
-   "source": "GDACS",
-   "type": "drought",
-   "title": "Drought · Colombia",
-   "country": "Colombia",
-   "lat": 7.036,
-   "lon": -66.243,
-   "level": "orange",
-   "from": "2022-09-21",
-   "to": "2026-12-02",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=15&eventtype=DR"
   },
   {
    "source": "GDACS",
@@ -54,12 +54,12 @@
    "type": "flood",
    "title": "Flood · Ecuador",
    "country": "Ecuador",
-   "lat": 0.9668,
-   "lon": -79.6524,
+   "lat": -1.4941,
+   "lon": -79.5542,
    "level": "green",
    "from": "2026-09-15",
    "to": "2026-11-27",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=17&eventtype=FL"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=18&eventtype=FL"
   }
  ],
  "errors": []
