@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T05:56:15Z",
+ "updated": "2026-12-15T02:53:25Z",
  "events": [
   {
    "source": "GDACS",
@@ -48,18 +48,6 @@
    "from": "2026-11-18",
    "to": "2026-12-07",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104294&episodeid=4&eventtype=FL"
-  },
-  {
-   "source": "GDACS",
-   "type": "flood",
-   "title": "Flood · Bolivia",
-   "country": "Bolivia",
-   "lat": -20.0,
-   "lon": -64.4167,
-   "level": "green",
-   "from": "2026-11-25",
-   "to": "2026-12-04",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104303&episodeid=4&eventtype=FL"
   }
  ],
  "errors": []
