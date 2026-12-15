@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T02:53:25Z",
+ "updated": "2026-12-15T23:53:55Z",
  "events": [
   {
    "source": "GDACS",
@@ -10,7 +10,7 @@
    "lon": -69.279,
    "level": "orange",
    "from": "2022-09-21",
-   "to": "2026-12-12",
+   "to": "2026-12-13",
    "url": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=16&eventtype=DR"
   },
   {
@@ -18,12 +18,12 @@
    "type": "flood",
    "title": "Flood · Peru",
    "country": "Peru",
-   "lat": -7.0,
-   "lon": -76.8333,
+   "lat": -12.5,
+   "lon": -72.5,
    "level": "green",
    "from": "2026-10-26",
    "to": "2026-12-07",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104259&episodeid=19&eventtype=FL"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104259&episodeid=20&eventtype=FL"
   },
   {
    "source": "GDACS",
