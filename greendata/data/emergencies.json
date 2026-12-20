@@ -62,5 +62,7 @@
    "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=35&eventtype=FL"
   }
  ],
- "errors": []
+ "errors": [
+  "GDACS: <urlopen error timed out>"
+ ]
 }
