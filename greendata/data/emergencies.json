@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-27T06:40:33Z",
+ "updated": "2026-12-27T14:03:15Z",
  "events": [
+  {
+   "source": "GDACS",
+   "type": "flood",
+   "title": "Flood · Ecuador",
+   "country": "Ecuador",
+   "lat": 0.8066,
+   "lon": -79.636,
+   "level": "green",
+   "from": "2026-09-15",
+   "to": "2026-12-27",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=42&eventtype=FL"
+  },
   {
    "source": "GDACS",
    "type": "drought",
@@ -12,18 +24,6 @@
    "from": "2026-04-21",
    "to": "2026-12-25",
    "url": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=19&eventtype=DR"
-  },
-  {
-   "source": "GDACS",
-   "type": "flood",
-   "title": "Flood · Bolivia",
-   "country": "Bolivia",
-   "lat": -17.4012,
-   "lon": -66.1676,
-   "level": "green",
-   "from": "2026-12-15",
-   "to": "2026-12-23",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104324&episodeid=3&eventtype=FL"
   },
   {
    "source": "GDACS",
@@ -40,14 +40,14 @@
   {
    "source": "GDACS",
    "type": "flood",
-   "title": "Flood · Ecuador",
-   "country": "Ecuador",
-   "lat": -2.4673,
-   "lon": -80.563,
+   "title": "Flood · Bolivia",
+   "country": "Bolivia",
+   "lat": -17.4012,
+   "lon": -66.1676,
    "level": "green",
-   "from": "2026-09-15",
-   "to": "2026-12-21",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=44&eventtype=FL"
+   "from": "2026-12-15",
+   "to": "2026-12-23",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104324&episodeid=3&eventtype=FL"
   },
   {
    "source": "GDACS",
