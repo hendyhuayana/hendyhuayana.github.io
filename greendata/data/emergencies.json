@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T01:44:16Z",
+ "updated": "2026-12-28T12:33:58Z",
  "events": [
   {
    "source": "GDACS",
@@ -22,7 +22,7 @@
    "lon": -79.547,
    "level": "orange",
    "from": "2026-04-21",
-   "to": "2026-12-25",
+   "to": "2026-12-26",
    "url": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=19&eventtype=DR"
   },
   {
