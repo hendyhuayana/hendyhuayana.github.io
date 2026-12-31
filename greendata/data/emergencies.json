@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T07:24:35Z",
+ "updated": "2026-12-31T00:11:32Z",
  "events": [
   {
    "source": "GDACS",
@@ -28,6 +28,18 @@
   {
    "source": "GDACS",
    "type": "flood",
+   "title": "Flood · Ecuador",
+   "country": "Ecuador",
+   "lat": 0.9668,
+   "lon": -79.6524,
+   "level": "green",
+   "from": "2026-09-15",
+   "to": "2026-12-27",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=45&eventtype=FL"
+  },
+  {
+   "source": "GDACS",
+   "type": "flood",
    "title": "Flood · Chile",
    "country": "Chile",
    "lat": -22.0887,
@@ -48,21 +60,7 @@
    "from": "2026-12-16",
    "to": "2026-12-27",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104326&episodeid=3&eventtype=FL"
-  },
-  {
-   "source": "GDACS",
-   "type": "flood",
-   "title": "Flood · Ecuador",
-   "country": "Ecuador",
-   "lat": 0.9668,
-   "lon": -79.6524,
-   "level": "green",
-   "from": "2026-09-15",
-   "to": "2026-12-27",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=45&eventtype=FL"
   }
  ],
- "errors": [
-  "GDACS: <urlopen error timed out>"
- ]
+ "errors": []
 }
