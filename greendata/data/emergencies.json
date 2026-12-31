@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-31T07:28:51Z",
+ "updated": "2026-12-31T17:33:32Z",
  "events": [
+  {
+   "source": "GDACS",
+   "type": "flood",
+   "title": "Flood · Peru",
+   "country": "Peru",
+   "lat": -16.6308,
+   "lon": -72.7124,
+   "level": "green",
+   "from": "2026-12-16",
+   "to": "2026-12-31",
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104326&episodeid=5&eventtype=FL"
+  },
   {
    "source": "GDACS",
    "type": "drought",
@@ -24,18 +36,6 @@
    "from": "2026-12-15",
    "to": "2026-12-28",
    "url": "https://www.gdacs.org/report.aspx?eventid=1104324&episodeid=7&eventtype=FL"
-  },
-  {
-   "source": "GDACS",
-   "type": "flood",
-   "title": "Flood · Peru",
-   "country": "Peru",
-   "lat": -4.915,
-   "lon": -80.3562,
-   "level": "green",
-   "from": "2026-12-16",
-   "to": "2026-12-27",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104326&episodeid=3&eventtype=FL"
   },
   {
    "source": "GDACS",
