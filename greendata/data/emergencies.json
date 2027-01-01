@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T07:42:56Z",
+ "updated": "2027-01-01T17:47:26Z",
  "events": [
   {
    "source": "GDACS",
@@ -54,12 +54,12 @@
    "type": "flood",
    "title": "Flood · Ecuador",
    "country": "Ecuador",
-   "lat": 0.9015,
-   "lon": -78.2122,
+   "lat": 0.9668,
+   "lon": -79.6524,
    "level": "green",
    "from": "2026-09-15",
    "to": "2026-12-27",
-   "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=49&eventtype=FL"
+   "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=45&eventtype=FL"
   }
  ],
  "errors": []
