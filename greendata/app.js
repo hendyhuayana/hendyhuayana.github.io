@@ -322,7 +322,7 @@
   }
 
   function initMap() {
-    map = L.map('map', { zoomControl: false, scrollWheelZoom: false, worldCopyJump: true, minZoom: 3, zoomSnap: 0.25, attributionControl: true });
+    map = L.map('map', { zoomControl: false, scrollWheelZoom: false, worldCopyJump: true, minZoom: 2, zoomSnap: 0.25, attributionControl: true });
     L.control.zoom({ position: window.innerWidth > 980 ? 'bottomleft' : 'topright' }).addTo(map);
     var wide = window.innerWidth > 980, W = map.getSize().x;
     var padL = wide ? Math.min(W * 0.45, document.querySelector('.copy-col').getBoundingClientRect().right + 10) : 10;
@@ -333,6 +333,14 @@
     var coastX = map.latLngToContainerPoint([-7, -82.2]).x;
     sat.ratio = Math.max(wide ? 0.15 : 0.4, Math.min(0.85, coastX / W));
     map.getContainer().appendChild($('swipe'));
+    // region switch: the satellite layers are global, so the map can show Peru, South America or the whole world
+    var REG = { peru: [[-30, -84], [7, -67]], sa: [[-56, -92], [13, -33]], world: [[-58, -170], [72, 175]] };
+    document.querySelectorAll('.region-seg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.region-seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        map.flyToBounds(REG[b.dataset.region], { paddingTopLeft: [wide ? Math.min(padL, W * 0.22) : 10, 20], paddingBottomRight: [padR, 10], duration: reduceMotion ? 0 : 1.2 });
+      });
+    });
     map.createPane('satNow').style.zIndex = 250;
     cmpPane = map.createPane('satCmp'); cmpPane.style.zIndex = 260;
     map.createPane('labels').style.zIndex = 420; map.getPane('labels').style.pointerEvents = 'none';

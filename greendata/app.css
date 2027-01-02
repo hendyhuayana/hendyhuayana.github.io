@@ -1976,3 +1976,8 @@ body.env-resizing .env-map { pointer-events: none; }
 .env-resizable .env-resizer:hover span, .env-resizable .env-resizer:focus-visible span, .env-resizable .env-resizer.is-active span { background: #2f7d32; opacity: 1; }
 .env-two .env-side { align-self: stretch; min-height: calc(100vh - 60px); }
 @media (max-width: 860px) { .env-two .env-side { min-height: 0; } }
+/* region switch in the layer panel */
+.region-seg { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
+.region-seg span { font: 600 .68rem/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--hud-muted); margin-right: 4px; }
+.region-seg button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--hud-line); background: rgba(255,255,255,.04); color: #e8f1ea; font: 600 .8rem var(--font); cursor: pointer; }
+.region-seg button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #0f2d1f; }
